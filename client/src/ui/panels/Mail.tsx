@@ -29,14 +29,15 @@ export function NextBar({ text, action, onAction, idle }: { text: ReactNode; act
   // Nothing left to do in this panel: say what the lesson needs next and take the player there,
   // so nobody is left reading records with no idea where to go.
   const t = view && view.stage !== 'debrief' && (idle || !action) ? nextTarget(view) : undefined;
-  if (t && t.id !== focus && !idle && view) { text = currentObjective(view).task; action = `Take me there · ${t.label}`; onAction = () => { closePanel(); setTimeout(() => t.go(), 60); }; }
+  let go = false;
+  if (t && t.id !== focus && !idle && view) { go = true; text = currentObjective(view).task; action = `Take me there · ${t.label}`; onAction = () => { closePanel(); setTimeout(() => t.go(), 60); }; }
   if (idle && view && view.stage !== 'debrief') {
     if (t && t.id !== focus) {
       const o = currentObjective(view);
       return (
         <div className="sr-nextbar" role="status">
           <p><Rich text={o.task} /></p>
-          <button className="btn primary small" onClick={() => { closePanel(); setTimeout(() => t.go(), 60); }}>Take me there · {t.label}</button>
+          <button className="btn small" onClick={() => { closePanel(); setTimeout(() => t.go(), 60); }}>Take me there · {t.label}</button>
         </div>
       );
     }
@@ -44,7 +45,8 @@ export function NextBar({ text, action, onAction, idle }: { text: ReactNode; act
   return (
     <div className={`sr-nextbar ${idle ? 'idle' : ''}`} role="status">
       <p><Rich text={text} /></p>
-      {action && <button className="btn primary small" onClick={onAction}>{action}</button>}
+      {/* "take me there" is a way out, not the job here: it never competes with the pop-up's own main button */}
+      {action && <button className={`btn small ${go ? '' : 'primary'}`} onClick={onAction}>{action}</button>}
     </div>
   );
 }
