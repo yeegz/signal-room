@@ -64,16 +64,18 @@ export function HUD() {
       {station && <div className="cam-cut" key={station} aria-hidden />}
       {!modal && <Objective />}
       {!modal && <PhaseBar />}
+      {createPortal(
       <div className="topright">
         {!walk && (v.stage === 'stage1' || v.stage === 'stage2') && <ScorePill />}
-        {v.stage !== 'stage1' && <Chip><div className="chip shift" title={`Difficulty: ${DIFFICULTY[v.difficulty].name}`}><span className="k">{seat === 'employee' ? 'Rin · Employee' : 'Arif · IT trainee'}</span><span className={`clock ${v.running ? '' : 'frozen'}`}>{fmt(v.clock, false)}<small className="clock-s">:{fmt(v.clock, true).slice(-2)}</small></span>{v.stage === 'stage2' && <span className="payroll-due">{v.payroll === 'submitted' ? 'Payroll submitted' : v.payroll === 'missed' ? 'Payroll missed 17:00' : `Payroll closes in ${Math.max(0, Math.ceil((PAYROLL_CLOSE - v.clock) / 60))} min`}</span>}</div></Chip>}
+        {v.stage !== 'stage1' && <Chip><div className="chip shift" title={`Difficulty: ${DIFFICULTY[v.difficulty].name}`}><span className="k">{seat === 'employee' ? 'Rin, employee' : 'Arif, IT trainee'}</span><span className={`clock ${v.running ? '' : 'frozen'}`}>{fmt(v.clock, false)}<small className="clock-s">{fmt(v.clock, true).slice(-2)}</small></span>{v.stage === 'stage2' && <PayrollDue v={v} />}</div></Chip>}
         {mode !== 'coop' && v.stage === 'stage2' && (v.pending?.length ?? 0) > 0 && <SpeedButton />}
         {mode === 'pair' && (
           <button className="btn small" style={{ pointerEvents: 'auto' }} onClick={() => useGame.getState().set({ pairSeat: pairSeat === 'employee' ? 'trainee' : 'employee' })}>
             Pass the laptop<span className="sub">Switch to {pairSeat === 'employee' ? 'IT trainee' : 'Employee'}</span>
           </button>
         )}
-      </div>
+      </div>,
+        document.body)}
       {!modal && v.stage === 'stage2' && <EventFeed />}
       {!modal && locked && <div className={`crosshair ${it ? 'on' : ''}`} />}
       {!modal && it && (
@@ -130,13 +132,24 @@ function Tools() {
   );
 }
 
+/** Time left until payroll closes, as words and a bar that empties. */
+function PayrollDue({ v }: { v: ClientView }) {
+  const left = Math.max(0, PAYROLL_CLOSE - v.clock);
+  const mins = Math.ceil(left / 60);
+  if (v.payroll === 'submitted') return <span className="pay-due done">Payroll sent on time</span>;
+  if (v.payroll === 'missed' || left <= 0) return <span className="pay-due late">Payroll missed 17:00</span>;
+  const frac = Math.min(1, left / (18 * 60));
+  return (
+    <span className={`pay-due${mins <= 5 ? ' soon' : ''}`}>
+      <span className="pay-row"><span>Payroll closes 17:00</span><b>{mins} min left</b></span>
+      <span className="pay-bar" aria-hidden><i style={{ width: `${frac * 100}%` }} /></span>
+    </span>
+  );
+}
+
 function CaseButton() {
   const enter = useEnter('case');
-  const stage2 = useGame((s) => s.view?.stage === 'stage2');
-  return <>
-    {stage2 && <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ journalOpen: true })}>Journal <kbd>J</kbd></button>}
-    <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ caseOpen: true })}>Case file <kbd>C</kbd></button>
-  </>;
+  return <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ caseOpen: true })}>Case file <kbd>C</kbd></button>;
 }
 
 /** Shown until the player has moved and looked once, then it steps aside. */
@@ -296,6 +309,7 @@ function CameraStrip() {
         </button>
       ))}
       {list.length > 5 && <button className="cam-more" aria-expanded={moreViews} onClick={() => setMoreViews(!moreViews)}>{moreViews ? 'Fewer views' : 'More views'}</button>}
+      <button className="cam-case" onClick={() => useGame.getState().set({ journalOpen: true })}>Journal <kbd>J</kbd></button>
       {showCase && <CaseButton />}
     </nav>
   );

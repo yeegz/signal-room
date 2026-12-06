@@ -181,7 +181,7 @@ function Overlays() {
   return (
     <>
       {caseOpen && !walk && <CaseFile />}
-      {!walk && <Journal />}
+      <Journal />
       {controlsOpen && <ControlsList />}
       {pauseOpen && <Pause />}
     </>
@@ -223,16 +223,16 @@ function Pause() {
           <label className="check"><input type="checkbox" checked={s.reducedMotion} onChange={(e) => st.setSettings({ reducedMotion: e.target.checked })} /><span>Reduce motion (instant text, no camera moves)</span></label>
         </div>
         <label className="ps-range"><span>Text size <b>{Math.round(s.textScale * 100)}%</b></span><input type="range" min={0.9} max={1.4} step={0.05} value={s.textScale} onChange={(e) => st.setSettings({ textScale: Number(e.target.value) })} /></label>
-        <details className="sr-more">
-          <summary>More settings</summary>
+        <section className="sr-open">
+          <h4>More settings</h4>
           <div className="ps-checks">
             <label className="check"><input type="checkbox" checked={s.clean} onChange={(e) => st.setSettings({ clean: e.target.checked })} /><span>Clean image (no film grain or vignette)</span></label>
             <label className="check"><input type="checkbox" checked={s.quality === 'low'} onChange={(e) => st.setSettings({ quality: e.target.checked ? 'low' : 'high' })} /><span>Low graphics for older laptops</span></label>
           </div>
           <label className="ps-range"><span>Mouse sensitivity <b>{s.sensitivity.toFixed(1)}</b></span><input type="range" min={0.3} max={2} step={0.1} value={s.sensitivity} onChange={(e) => st.setSettings({ sensitivity: Number(e.target.value) })} /></label>
-        </details>
-        <details className="sr-more ps-keys">
-          <summary>Keys</summary>
+        </section>
+        <section className="sr-open ps-keys">
+          <h4>Keys</h4>
           <dl>
             <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Switch view</dd></div>
             <div><dt>Click</dt><dd>Use</dd></div>
@@ -244,7 +244,7 @@ function Pause() {
             <div><dt><kbd>H</kbd></dt><dd>Hint</dd></div>
             <div><dt><kbd>Space</kbd></dt><dd>Next line</dd></div>
           </dl>
-        </details>
+        </section>
       </div>
       <footer className="ps-foot">
         <button className="btn ghost" onClick={() => { resetVoices(); st.set({ pauseOpen: false, screen: 'title', walk: false, walkDone: false, view: undefined, local: undefined, panel: undefined }); if (mode === 'coop') location.reload(); }}>Quit to title</button>
@@ -310,7 +310,7 @@ function Keys() {
         if (!st.panel && !document.pointerLockElement) st.set({ pauseOpen: !st.pauseOpen });
         return;
       }
-      if (e.code === 'KeyJ' && !st.walk && !st.panel && !st.caseOpen && st.view?.stage === 'stage2') { if (document.pointerLockElement) document.exitPointerLock(); return st.set({ journalOpen: !st.journalOpen }); }
+      if (e.code === 'KeyJ' && st.screen === 'game' && st.view) { if (document.pointerLockElement) document.exitPointerLock(); return st.set({ journalOpen: !st.journalOpen }); }
       if (modal && e.code !== 'KeyC') return;
       if (e.code === 'KeyC' && !st.walk && !st.panel) { if (document.pointerLockElement) document.exitPointerLock(); st.set({ caseOpen: !st.caseOpen }); }
       if (e.code === 'KeyG') st.openPanel('', 'guide', 'policy');

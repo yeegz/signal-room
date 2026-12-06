@@ -266,7 +266,7 @@ function Queue() {
 
 /** The records of a tab, folded under the task when a lesson opens the desk on that task. */
 function Records({ fold, children }: { fold: boolean; children: ReactNode }) {
-  return fold ? <details className="sr-more"><summary>The records behind this</summary>{children}</details> : <>{children}</>;
+  return fold ? null : <>{children}</>;
 }
 
 /** `hands`: a lesson sent the player here to do the task, so the task comes first and the records fold away. */
@@ -292,14 +292,14 @@ function IdentityTab({ hands }: { hands: boolean }) {
       {hands ? (ranKnown(v) === false ? callback : lockout) : <div className="sr-soc-head"><h3>Sign-ins for {u}</h3><span className="sr-dim">Identity log: every time this account signed in, from which device and network. A "risk" flag means unusual, not proven bad.</span></div>}
       <Records fold={hands}><EvidenceFrom sources={['sec.identity']} /></Records>
       {!hands && <>{callback}{lockout}</>}
-      <details className="sr-more">
-        <summary>Last resort</summary>
+      <section className="sr-open">
+        <h4>Last resort</h4>
         <div>
           {a.disabled
             ? <button className="btn" onClick={() => dispatch('ENABLE_ACCOUNT')}>Re-enable account</button>
             : <button className="btn danger" onClick={() => dispatch('DISABLE_ACCOUNT')}>Disable account<span className="sub">Locks out {v.subjectInfo.first} too</span></button>}
         </div>
-      </details>
+      </section>
     </div>
   );
 }

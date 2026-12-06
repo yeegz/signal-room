@@ -30,15 +30,20 @@ export const useSeat = () => seatOf(useGame((s) => s.view)!);
 export const dispatch = (...a: Parameters<ReturnType<typeof useGame.getState>['dispatch']>) => useGame.getState().dispatch(...a);
 
 /** A popup. `paper` gives the warm coach-card shell (one header, close as an icon, no guide band). */
+const SHEETS: symbol[] = [];
 export function Sheet({ title, sub, onClose, children, size, right, paper }: { title: ReactNode; sub?: ReactNode; onClose: () => void; children: ReactNode; size?: 'narrow' | 'wide'; right?: ReactNode; paper?: boolean }) {
+  const closeRef = useRef(onClose); closeRef.current = onClose;
+  const boxRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    // only the sheet on top closes on Escape (the journal can sit over another pop-up)
+    const me = Symbol('sheet'); SHEETS.push(me);
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented && (useGame.getState().journalOpen ? !!boxRef.current?.querySelector('.jr') : SHEETS[SHEETS.length - 1] === me)) { e.preventDefault(); e.stopPropagation(); closeRef.current(); } };
     window.addEventListener('keydown', k, true);
-    return () => window.removeEventListener('keydown', k, true);
-  }, [onClose]);
+    return () => { window.removeEventListener('keydown', k, true); SHEETS.splice(SHEETS.indexOf(me), 1); };
+  }, []);
   return (
     <div className="scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className={`sheet ${size ?? ''}${paper ? ' paper' : ''}`} role="dialog" aria-label={typeof title === 'string' ? title : undefined}>
+      <div ref={boxRef} className={`sheet ${size ?? ''}${paper ? ' paper' : ''}`} role="dialog" aria-label={typeof title === 'string' ? title : undefined}>
         {!paper && <SheetGuide />}
         <div className="sheet-head">
           <div><h2>{title}</h2>{sub && <div className="sub">{sub}</div>}</div>
@@ -75,12 +80,12 @@ export function EvidenceCard({ ev, compact }: { ev: ViewEvidence; compact?: bool
         <>
           <pre className="rec-raw">{ev.body.lines.join('\n')}</pre>
           {ev.body.plain && <p className="plain"><Rich text={ev.body.plain} /></p>}
-          <details className="sr-more"><summary>What this proves, and what it doesn't</summary>
+          <div className="sr-open">
             <div className="est">
               <div className="y"><h5>What this tells you</h5><ul>{ev.body.establishes.map((x) => <li key={x}><Rich text={x} /></li>)}</ul></div>
               <div className="n"><h5>What it doesn't tell you</h5><ul>{ev.body.doesNotEstablish.map((x) => <li key={x}><Rich text={x} /></li>)}</ul></div>
             </div>
-          </details>
+          </div>
         </>
       )}
     </div>

@@ -71,7 +71,7 @@ export function PhonePanel() {
               <div className="card coach small">Script: "Welcome to Merbau. If anything looks odd, press Report in Mail or call 4400. If you click something by mistake, report it straight away. Nobody gets in trouble for reporting."</div>
             )}
             {!s1 && <CallbackPhone />}
-            {!s1 && v.evidence.some((e) => e.source === 'sec.phone') && <details className="sr-more"><summary>Details</summary><EvidenceFrom sources={['sec.phone']} /></details>}
+            
           </div>
         )}
         {ph.offHook && ph.ringing !== 'callback' && <div><button className="btn" onClick={() => dispatch('PHONE_HANGUP')}>Hang up</button></div>}
@@ -147,7 +147,7 @@ function TalkCard() {
               ? <Quote name={v.subjectInfo.first} lines={subjectTalk.body.lines.map(keyFact)} />
               : <p className="muted">{seat === 'trainee' && v.mode === 'coop' && v.subject === 'rin' ? 'Rin is your teammate. Ask them out loud.' : '…'}</p>}
 
-            {subjectTalk && <details className="sr-more"><summary>Details</summary><EvidenceFrom sources={['subject.talk']} /></details>}
+            
           </>
         )}
         {!s1 && who === 'amina' && !isSubject && (
@@ -175,7 +175,7 @@ function TalkCard() {
                 <button className="btn" disabled={v.release === 'delegated'} onClick={() => dispatch('RESPOND_REQUEST', undefined, 'delegated')}>"I'll pass it to the web lead on call."</button>
               </div>
             )}
-            {v.evidence.some((e) => e.source === 'daniel.talk') && <details className="sr-more"><summary>Details</summary><EvidenceFrom sources={['daniel.talk']} /></details>}
+            
           </>
         )}
       </div>

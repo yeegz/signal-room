@@ -35,7 +35,7 @@ export function ScorePill() {
   }, [floats]);
 
   return (
-    <div className="score">
+    <div className="hud-score">
       <div className={`score-pill${bump ? ' bump' : ''}`} key={bump} title="Your score: good moves add points, costly moves take them away. Every move is listed on the results.">
         <svg viewBox="0 0 20 20" aria-hidden><path d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" /></svg>
         <b>{total}</b><span>points</span>

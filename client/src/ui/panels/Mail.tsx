@@ -258,14 +258,14 @@ function LureView(p: { showSender: boolean; setShowSender: (b: boolean) => void;
               <button className="btn" disabled={L.opened} onClick={open}>Open the attachment<span className="sub">{LURE.attachment}</span></button>
             </div>
           </div>
-          <details className="sr-more">
-            <summary>Other things people do</summary>
+          <section className="sr-open">
+            <h4>Other things people do</h4>
             <div className="grid2">
               <button className="btn" onClick={() => dispatch('CALL_NUMBER_IN_EMAIL')}>Call the hotline in the email<span className="sub">+60 3-0000 0000</span></button>
               <button className="btn" onClick={() => dispatch('REPLY_TO_SENDER')}>Reply and ask if it is real</button>
               <button className="btn ghost" disabled={!L.claimsSent} onClick={() => { dispatch('BEGIN_STAGE2'); closePanel(); }}>Ignore it and carry on<span className="sub">Delete nothing, tell nobody</span></button>
             </div>
-          </details>
+          </section>
           {p.dirOpen && (
             <div className="card tight">
               <b>Staff directory</b>
@@ -386,11 +386,11 @@ function ReportForm({ kind, onDone }: { kind: 'practice' | 'lure'; onDone: () =>
         return (
           <>
             {first.map(row)}
-            <details className="sr-more">
-              <summary>More details (optional)</summary>
+            <section className="sr-open">
+              <h4>More details (optional)</h4>
               {rest.map(row)}
               <textarea rows={2} maxLength={280} placeholder="Anything else?" value={note} onChange={(e) => setNote(e.target.value)} />
-            </details>
+            </section>
           </>
         );
       })()}

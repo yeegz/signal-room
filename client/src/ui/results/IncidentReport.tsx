@@ -139,12 +139,7 @@ export function reportPages(r: Report, v: ClientView, variant: string): ReactNod
     </div>,
     <div className="rp" key="left">
       <h2 className="coach-q">What is left, and what we recommend</h2>
-      <ul className="rp-left">{r.left.slice(0, 4).map((l) => <li key={l}><Rich text={l} /></li>)}</ul>
-      {r.left.length > 4 && (
-        <details className="rs-fold"><summary>{r.left.length - 4} more</summary>
-          <ul className="rp-left">{r.left.slice(4).map((l) => <li key={l}><Rich text={l} /></li>)}</ul>
-        </details>
-      )}
+      <ul className="rp-left">{r.left.map((l) => <li key={l}><Rich text={l} /></li>)}</ul>
       <footer className="rp-sign">
         <p>{r.signoff}</p>
         <button className="rp-dl" onClick={() => downloadText(`signal-room-incident-report-${variant}.md`, reportMarkdown(r))}>Download report</button>

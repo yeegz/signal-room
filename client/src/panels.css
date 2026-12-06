@@ -529,3 +529,8 @@ html.reduced .pp-filed { animation: none; }
   .sheet.paper .est { grid-template-columns: 1fr; }
 }
 .sr-soc-tabs[hidden] { display: none; }
+
+/* sections that used to fold away: always shown, with a plain heading */
+.sr-open { margin-top: 14px; }
+.sr-open > h4 { margin: 0 0 8px; font-weight: 700; font-size: .98em; color: inherit; }
+.sr-open > h4 .rec-fold-meta { margin-left: 8px; font-weight: 400; opacity: .7; }

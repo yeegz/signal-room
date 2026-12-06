@@ -81,10 +81,10 @@ function Lines({ lines }: { lines: ScoreLine[] }) {
 
 function Fold({ title, meta, children }: { title: string; meta?: ReactNode; children: ReactNode }) {
   return (
-    <details className="rec-fold">
-      <summary><span>{title}</span>{meta !== undefined && <span className="rec-fold-meta">{meta}</span>}</summary>
+    <section className="rec-fold sr-open">
+      <h4><span>{title}</span>{meta !== undefined && <span className="rec-fold-meta">{meta}</span>}</h4>
       <div className="rec-fold-body">{children}</div>
-    </details>
+    </section>
   );
 }
 

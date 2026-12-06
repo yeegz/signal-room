@@ -86,8 +86,8 @@ export function CaseFile() {
         </section>
 
         {did.length > 0 && (
-          <details className="sr-more">
-            <summary>What you did about it ({did.length})</summary>
+          <section className="sr-open">
+            <h4>What you did about it ({did.length})</h4>
             <ol className="hstory-acts">
               {did.map((r, i) => (
                 <li key={i} className={r.disruption ? 'dis' : ''}>
@@ -96,11 +96,11 @@ export function CaseFile() {
                 </li>
               ))}
             </ol>
-          </details>
+          </section>
         )}
 
-        <details className="sr-more">
-          <summary>Records in the case file ({v.pins.length})</summary>
+        <section className="sr-open">
+          <h4>Records in the case file ({v.pins.length})</h4>
           {!v.pins.length && <p className="muted">Nothing added yet. Adding a record puts its finding on the shared timeline{v.mode === 'coop' ? ', where your partner can see it' : ''}.</p>}
           {v.pins.length > 0 && (
             <ul className="ps-pins">
@@ -114,20 +114,20 @@ export function CaseFile() {
               ))}
             </ul>
           )}
-        </details>
-        <details className="sr-more">
-          <summary>Every record you have read ({v.evidence.length})</summary>
+        </section>
+        <section className="sr-open">
+          <h4>Every record you have read ({v.evidence.length})</h4>
           {!v.evidence.length && <p className="muted">No records read yet.</p>}
           {v.evidence.map((e) => <EvidenceCard key={e.id} ev={e} compact />)}
-        </details>
-        <details className="sr-more">
-          <summary>Case log ({log.length})</summary>
+        </section>
+        <section className="sr-open">
+          <h4>Case log ({log.length})</h4>
           <div className="timeline">
             {log.slice(-30).map((h) => (
               <div key={h.seq} className={`e ${h.disruption ? 'dis' : ''}`}><span className="s">{fmt(h.at, false)}</span><span>{h.stamp && <span className="badge est">{h.stamp.charAt(0) + h.stamp.slice(1).toLowerCase()}</span>}{h.text}</span></div>
             ))}
           </div>
-        </details>
+        </section>
       </div>
     </Sheet>
   );

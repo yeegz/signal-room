@@ -76,21 +76,21 @@ function Threats() {
           <section><h4>Understand</h4>{bullets(t.understand)}</section>
           <section><h4>Respond</h4>{bullets(t.respond.employee)}</section>
         </div>
-        <details className="sr-more">
-          <summary>What IT does</summary>
+        <section className="sr-open">
+          <h4>What IT does</h4>
           <div className="ps-plain">{bullets(t.respond.it)}</div>
-        </details>
-        <details className="sr-more">
-          <summary>Signal or noise?</summary>
+        </section>
+        <section className="sr-open">
+          <h4>Signal or noise?</h4>
           <p>{t.signalVsNoise}</p>
-        </details>
-        <details className="sr-more">
-          <summary>In the real world</summary>
+        </section>
+        <section className="sr-open">
+          <h4>In the real world</h4>
           <p className="muted small">{t.name}{t.attack ? ` · MITRE ATT&CK ${t.attack}` : ''}</p>
           {t.realWorld.map((r) => (
             <div key={r.url} className="ps-src"><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a> <span className="muted">· {r.publisher} · {r.date} · {r.status.replace(/-/g, ' ')}</span><div className="muted">{r.confirms}</div></div>
           ))}
-        </details>
+        </section>
       </article>
     </div>
   );

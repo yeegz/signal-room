@@ -43,7 +43,6 @@ function TagHunt({ a, port, showAgent, after }: { a: (typeof assets)[number]; po
     <>
       <TowerInspect asset={a.id} host={a.hostname} onRead={() => setRead(true)} onSound={onSound} />
       {read && after && <p className="pp-note good"><Rich text={after} /></p>}
-      {read && <details className="sr-more"><summary>Details</summary><AssetCard a={a} port={port} showAgent={showAgent} /></details>}
     </>
   );
 }
@@ -108,10 +107,10 @@ export function EndpointPanel() {
   const net = port === 'isolated' ? 'Cut off from the network' : 'On the network';
   const staged = triage && saved === undefined;
   const record = v.evidence.some((e) => e.source === 'subject.pc') && (
-    <details className="sr-more">
-      <summary>The PC's own record</summary>
+    <section className="sr-open">
+      <h4>The PC's own record</h4>
       <EvidenceFrom sources={['subject.pc']} />
-    </details>
+    </section>
   );
   return (
     <Sheet paper title={a.label} sub={staged ? `Step ${STAGES.indexOf(stage) + 1} of 3` : net} onClose={closePanel} size="narrow">
@@ -216,12 +215,6 @@ export function ClosetPanel() {
             )}
           </ul>
         )}
-        {v.evidence.some((e) => e.source === 'closet.panel') && (
-          <details className="sr-more">
-            <summary>Switch record</summary>
-            <EvidenceFrom sources={['closet.panel']} empty={<></>} />
-          </details>
-        )}
       </div>
     </Sheet>
   );
@@ -253,7 +246,7 @@ export function SparePanel() {
         {active && v.spare.verified && !moved && (
           <div className="pp-foot"><button className="btn primary" onClick={() => dispatch('MOVE_TO_SPARE', v.subject)}>Move {subj.first} to the spare</button></div>
         )}
-        {active && v.evidence.some((e) => e.source === 'spare.pc') && <details className="sr-more"><summary>Spare PC record</summary><EvidenceFrom sources={['spare.pc']} /></details>}
+
       </div>
     </Sheet>
   );
@@ -272,13 +265,13 @@ export function WallPanel() {
           <div><dt>Floor 3 uplink</dt><dd>{v.segment === 'online' ? 'Up' : 'Down'}</dd></div>
         </dl>
         {(events.length > 0 || v.evidence.some((e) => e.source === 'wall.alerts')) && (
-          <details className="sr-more">
-            <summary>Today's events ({events.length})</summary>
+          <section className="sr-open">
+            <h4>Today's events</h4>
             {events.map((e) => (
               <div key={e.id} className="sr-wallrow"><span className="mono">{fmt(e.at, false)}</span><div><b>{e.title}</b><p className="small">{e.detail}</p><p className="small sr-dim">{e.why}</p></div></div>
             ))}
             <EvidenceFrom sources={['wall.alerts']} empty={<></>} />
-          </details>
+          </section>
         )}
       </div>
     </Sheet>

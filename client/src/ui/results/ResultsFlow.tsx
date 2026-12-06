@@ -206,18 +206,13 @@ export function ResultsFlow(p: ResultsFlowProps) {
                     <div key={sk} className="rs-learned-group" style={{ ['--i' as string]: gi }}>
                       <h3>{sk}</h3>
                       {p.learned![sk].length ? (
-                        <ul>{p.learned![sk].slice(0, 3).map((r) => (
+                        <ul>{p.learned![sk].map((r) => (
                           <li key={r.id} className={r.firstTry ? 'first' : 'retry'}>
                             {r.firstTry && <svg className="rs-tick" viewBox="0 0 16 16" aria-label="Right first time"><path d="m3.4 8.4 3 3 6.2-6.6" /></svg>}
                             <span><Rich text={r.rule} />{!r.firstTry && <em className="rs-retry">Took a second try</em>}</span>
                           </li>
                         ))}</ul>
                       ) : <p className="rs-none">Not reached this run</p>}
-                      {p.learned![sk].length > 3 && (
-                        <details className="rs-fold"><summary>{p.learned![sk].length - 3} more</summary>
-                          <ul>{p.learned![sk].slice(3).map((r) => <li key={r.id} className={r.firstTry ? 'first' : 'retry'}>{r.firstTry && <svg className="rs-tick" viewBox="0 0 16 16" aria-label="Right first time"><path d="m3.4 8.4 3 3 6.2-6.6" /></svg>}<span><Rich text={r.rule} />{!r.firstTry && <em className="rs-retry">Took a second try</em>}</span></li>)}</ul>
-                        </details>
-                      )}
                     </div>
                   ))}
                 </div>
@@ -242,12 +237,7 @@ export function ResultsFlow(p: ResultsFlowProps) {
             {p.fixes.length > 0 && (
               <section className="rs-fixes">
                 <h3>The right answers to what you missed</h3>
-                <ul>{p.fixes.slice(0, 3).map((f, i) => <li key={i}><b>{f.title}</b><span><Rich text={f.text} /></span></li>)}</ul>
-                {p.fixes.length > 3 && (
-                  <details className="rs-fold"><summary>{p.fixes.length - 3} more</summary>
-                    <ul>{p.fixes.slice(3).map((f, i) => <li key={i}><b>{f.title}</b><span><Rich text={f.text} /></span></li>)}</ul>
-                  </details>
-                )}
+                <ul>{p.fixes.map((f, i) => <li key={i}><b>{f.title}</b><span><Rich text={f.text} /></span></li>)}</ul>
               </section>
             )}
           </>
@@ -266,10 +256,7 @@ export function ResultsFlow(p: ResultsFlowProps) {
             <h2 className="coach-q">{pts.total} points{history.length ? `, try ${tr.n}` : ''}. {pts.grade === 'Strong' ? 'Ready for the next lesson.' : 'Go on, or try again to beat it.'}</h2>
             {p.finalExtra}
             <div className="rs-actions">{p.actions}</div>
-            <details className="rs-record">
-              <summary>See full record</summary>
-              <div className="rs-record-body">{p.record}</div>
-            </details>
+            <div className="rs-record-body">{p.record}</div>
           </>
         )}
       </div>

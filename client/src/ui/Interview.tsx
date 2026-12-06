@@ -559,8 +559,7 @@ export function Interview({ person }: { person: Who }) {
           </div>
           <div className="iv-notes">
             {notes.length > 0 && <h3>Your notes</h3>}
-            <ol>{latest.map(note)}</ol>
-            {older.length > 0 && <details className="iv-all"><summary>All notes ({notes.length})</summary><ol>{older.map(note)}</ol></details>}
+            <ol>{latest.map(note)}{older.map(note)}</ol>
           </div>
         </div>
 
@@ -572,10 +571,7 @@ export function Interview({ person }: { person: Who }) {
 
           <div className="iv-chat" aria-live="polite">
             {history.length > 0 && (
-              <details className="iv-history">
-                <summary>Earlier</summary>
-                {history.map((l, i) => line(l, i, false))}
-              </details>
+              <>{history.map((l, i) => line(l, i, false))}</>
             )}
             {current.map((l, i) => line(l, Math.max(0, lastMe) + i, l === lastThem))}
             {waiting && <div className="iv-line them typing"><Face url={theirUrl} /><div><b>{first(person)}</b><p className="iv-wait">…</p></div></div>}
