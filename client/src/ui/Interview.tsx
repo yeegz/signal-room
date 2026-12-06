@@ -30,7 +30,9 @@ type Ask = Say & { label?: string; good?: boolean };
 type Answer = Say & { react: React3; facts?: Fact[]; next?: Ask };
 type Topic = { id: string; asks: Ask[]; answer: (askId: string) => Answer; after?: string; release?: boolean };
 /** What decides the words: who opened it, what they saw, whether Daniel got the 16:50 link. */
-type Ctx = { S: 'rin' | 'amina'; saw: 'blocked' | 'typed' | 'closed'; wave: boolean; release: boolean; openedAt: string };
+type Ctx = { S: 'rin' | 'amina'; saw: 'blocked' | 'typed' | 'closed'; wave: boolean; release: boolean; openedAt: string;
+  /** What the trainee has already done, so people answer in step with the case. */
+  cut?: boolean; locked?: boolean; spare?: boolean; purged?: boolean };
 
 export const IV_NAMES: Record<Who, string> = { rin: 'Rin Hassan', amina: 'Amina Rahman', daniel: 'Daniel Wong' };
 export const IV_JOBS: Record<Who, string> = { rin: 'Payroll assistant, first day', amina: 'Payroll lead', daniel: 'Web developer' };
@@ -50,7 +52,8 @@ export function contextOf(v: ClientView): Ctx {
   const saw = /typed my password|so I did/.test(lines) ? 'typed' : /without typing/.test(lines) ? 'closed' : 'blocked';
   const hm = lines.match(/(\d{1,2}):(\d{2})/);
   const openedAt = hm ? `${Number(hm[1]) < 12 ? Number(hm[1]) + 12 : hm[1]}:${hm[2]}` : v.subject === 'amina' ? '16:38' : '16:39';
-  return { S: v.subject, saw, wave: v.events.some((e) => e.id === 'EV-SECOND-WAVE') || (v.tutorial.steps === 'hands' && v.evidence.some((e) => e.id === 'E-TRACE-01') && !!v.account?.authMethodRemoved), release: v.events.some((e) => e.id === 'EV-DANIEL-REQ'), openedAt };
+  return { S: v.subject, saw, wave: v.events.some((e) => e.id === 'EV-SECOND-WAVE') || (v.tutorial.steps === 'hands' && v.evidence.some((e) => e.id === 'E-TRACE-01') && !!v.account?.authMethodRemoved), release: v.events.some((e) => e.id === 'EV-DANIEL-REQ'), openedAt,
+    cut: v.ports[v.subjectInfo.asset] === 'isolated', locked: !!v.account?.authMethodRemoved, spare: !!v.spare?.verified, purged: !!v.lurePurged };
 }
 
 const GREET: Record<Who, (c: Ctx) => Say> = {
@@ -131,6 +134,20 @@ function aminaScript(c: Ctx): Topic[] {
         : { id: 'iv.amina.a.clean', text: 'I saw it at half four. The address looked off, so I left it alone. **I didn\'t open anything.**', react: 'shake', facts: [{ id: 'amina-clean', text: 'Amina **did not open** it.' }] } },
     { id: 'heard', after: 'approach', asks: [{ id: 'iv.amina.q.around', label: 'Anchor to the moment', good: true, text: 'What happened around you just after that?' }],
       answer: () => ({ id: 'iv.amina.a.heard.rin', text: 'Around 16:39 Rin said **her payroll file vanished** after she opened it. Ask her.', react: 'glance', facts: [{ id: 'heard', text: 'Amina heard Rin say **the file vanished after she opened it** (~16:39).' }] }) },
+    { id: 'normal', after: 'saw', asks: [
+      { id: 'iv.amina.q.normal', label: 'Ask the expert', good: true, text: 'How does the real payroll schedule normally reach you?' },
+      { id: 'iv.amina.q.zip', label: 'Leading', text: 'The schedule always comes as a ZIP, right?' }],
+      answer: (q) => q === 'iv.amina.q.zip'
+        ? { id: 'iv.amina.a.zip', text: 'A ZIP? No. Who told you that?', react: 'tilt', next: { id: 'iv.amina.q.normal', label: 'Ask the expert', good: true, text: 'How does the real payroll schedule normally reach you?' } }
+        : { id: 'iv.amina.a.normal', text: '**Never as an attachment.** It comes through the HR portal, and HR pings me on chat when it is up.', react: 'nod', facts: [{ id: 'amina-normal', text: 'The real schedule **never arrives as a ZIP**: it comes through the HR portal.' }] } },
+    { id: 'impact', after: 'saw', asks: [
+      { id: 'iv.amina.q.need', label: 'Ask what the business needs', good: true, text: 'What does payroll need from IT in the next twenty minutes?' },
+      { id: 'iv.amina.q.wait', label: 'Assume', text: 'Payroll can wait until Monday, can\'t it?' }],
+      answer: (q) => q === 'iv.amina.q.wait'
+        ? { id: 'iv.amina.a.wait', text: 'Five hundred people, Friday night. **No, it can\'t.**', react: 'worried', next: { id: 'iv.amina.q.need', label: 'Ask what the business needs', good: true, text: 'What does payroll need from IT in the next twenty minutes?' } }
+        : c.spare
+          ? { id: 'iv.amina.a.need.done', text: 'Rin is on the spare already? Then **we make five o\'clock.** Thank you.', react: 'nod', facts: [{ id: 'amina-need', text: 'Payroll runs from **any clean PC**: with Rin on the spare, it closes on time.' }] }
+          : { id: 'iv.amina.a.need', text: 'Payroll runs from **any clean PC** on the shared drive. I just need **Rin back on one before five.**', react: 'gesture', facts: [{ id: 'amina-need', text: 'Payroll runs from **any clean PC**. Rin needs one **before 17:00**: a checked spare works.' }] } },
   ];
 }
 
@@ -152,6 +169,22 @@ function danielScript(c: Ctx): Topic[] {
         ? { id: `iv.daniel.a.verify.wave.${c.S}`, text: `Ping ${S} on chat first, yeah. **Check with them another way** before I touch it.`, react: 'nod', facts: [{ id: 'verify', text: 'Unexpected link from a colleague? **Check with the sender another way**, not by replying.' }] }
         : { id: 'iv.daniel.a.verify', text: 'Ask them another way, not by replying. **Check with the sender on a different channel.**', react: 'nod', facts: [{ id: 'verify', text: 'Unexpected link from a colleague? **Check with the sender another way**, not by replying.' }] } },
   ];
+  if (c.wave) topics.push(
+    { id: 'link', after: 'ask', asks: [
+      { id: 'iv.daniel.q.readout', label: 'Look, don\'t touch', good: true, text: 'Don\'t click it. Can you read me the link?' },
+      { id: 'iv.daniel.q.forward', label: 'Spread it', text: 'Forward it to me and I\'ll take a look.' }],
+      answer: (q) => q === 'iv.daniel.q.forward'
+        ? { id: 'iv.daniel.a.forward', text: 'Forward a phishing link? That just puts it in one more inbox.', react: 'tilt', next: { id: 'iv.daniel.q.readout.after', label: 'Look, don\'t touch', good: true, text: 'Fair. Then just read me the link?' } }
+        : { id: 'iv.daniel.a.readout', text: '**merbau-sso.payrol1.example**/form. Huh. That is a **digit one** again, same as the 16:31 email.', react: 'gesture', facts: [{ id: 'daniel-link', text: `The link ${S} "sent" is the **same lookalike domain**: the attacker is writing from ${S}'s mailbox.` }] } },
+    { id: 'vm', after: 'link', asks: [
+      { id: 'iv.daniel.q.leave', label: 'Contain it', good: true, text: c.purged ? 'Leave it. I\'ve already pulled it from every inbox.' : 'Leave it. I\'m pulling it from every inbox now.' },
+      { id: 'iv.daniel.q.vm', label: 'Let him poke it', text: 'Sure, open it in a VM and tell me what it does.' }],
+      answer: (q) => q === 'iv.daniel.q.vm'
+        ? { id: 'iv.daniel.a.vm', text: 'On the office network? You sure? **That is how it spreads.**', react: 'shake', next: { id: 'iv.daniel.q.leave.after', label: 'Contain it', good: true, text: 'You\'re right. Leave it. IT removes it from every inbox.' } }
+        : c.purged
+          ? { id: 'iv.daniel.a.leave.done', text: 'Yeah, **it\'s already gone** from my inbox. Fine by me.', react: 'nod', facts: [{ id: 'daniel-vm', text: 'Daniel left the link alone; **the purge already removed it**.' }] }
+          : { id: 'iv.daniel.a.leave', text: 'Fine, **I won\'t touch it.** Tell me when it\'s gone.', react: 'nod', facts: [{ id: 'daniel-vm', text: 'Daniel will leave the link alone. **Purge it from every inbox** next.' }] } },
+  );
   if (c.release) topics.push({ id: 'release', release: true, asks: [{ id: 'iv.daniel.q.release', text: 'About your release request…' }],
     answer: () => ({ id: 'iv.daniel.a.release', text: 'Staff search is ready. Freeze starts at five. Can I get sign-off?', react: 'gesture' }) });
   return topics;

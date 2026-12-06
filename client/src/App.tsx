@@ -18,6 +18,8 @@ import { PhonePanel, TalkPanel } from './ui/panels/People';
 import { EndpointPanel, ClosetPanel, SparePanel, WallPanel } from './ui/panels/Devices';
 import { Sheet } from './ui/common';
 import { Guard } from './ui/Guard';
+import { MarcusBriefing } from './ui/MarcusBriefing';
+import { Journal } from './ui/Journal';
 import { Office } from './world/Office';
 import { Characters } from './world/Characters';
 import { Player, allInteractables } from './world/Player';
@@ -97,7 +99,7 @@ function Ticker() {
  *  for the pop-up (an interview runs its own 3D scene). Waits for the camera glide to land first. */
 function PauseWhenCovered() {
   const setFrameloop = useThree((s) => s.setFrameloop);
-  const covered = useGame((s) => !!(s.panel || s.caseOpen || s.pauseOpen));
+  const covered = useGame((s) => !!(s.panel || s.caseOpen || s.journalOpen || s.pauseOpen));
   useEffect(() => {
     if (!covered) { setFrameloop('always'); return; }
     const id = window.setTimeout(() => setFrameloop('never'), 700);
@@ -179,6 +181,7 @@ function Overlays() {
   return (
     <>
       {caseOpen && !walk && <CaseFile />}
+      {!walk && <Journal />}
       {controlsOpen && <ControlsList />}
       {pauseOpen && <Pause />}
     </>
@@ -261,6 +264,7 @@ function StoryLayer() {
   const story = useGame((s) => s.story);
   const mode = useGame((s) => s.mode);
   const stage = useGame((s) => s.view?.stage);
+  const hands = useGame((s) => s.view?.tutorial.steps === 'hands');
   const prev = useRef(stage);
   useEffect(() => {
     if (prev.current === 'stage1' && stage === 'stage2') { if (useGame.getState().view?.stage1.reported) markLesson(1); if (mode !== 'coop') useGame.getState().set({ story: 'handover' }); }
@@ -269,6 +273,8 @@ function StoryLayer() {
   const done = () => useGame.getState().set({ story: undefined });
   if (!story) return null;
   const S = STORIES[mode === 'solo' ? 'solo' : 'coop'];
+  // hands-on lessons open with Marcus on the phone, laying out the shift before anything else
+  if (story === 'intro' && mode === 'solo' && hands) return <MarcusBriefing onDone={done} />;
   if (story === 'intro') return <StoryCards cards={S.intro} onDone={done} />;
   if (story === 'handover') return <StoryCards cards={[S.handover]} onDone={done} />;
   const w = RISK_WALK_INTRO;
@@ -290,7 +296,7 @@ function Keys() {
       if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
       const st = useGame.getState();
       if (st.story) return;
-      const modal = !!st.panel || st.caseOpen || st.controlsOpen || st.pauseOpen;
+      const modal = !!st.panel || st.caseOpen || st.journalOpen || st.controlsOpen || st.pauseOpen;
       if (e.code === 'Tab') {
         e.preventDefault();
         if (document.pointerLockElement) document.exitPointerLock();
@@ -300,9 +306,11 @@ function Keys() {
       if (e.code === 'Escape') {
         if (st.controlsOpen) return st.set({ controlsOpen: false });
         if (st.caseOpen) return st.set({ caseOpen: false });
+        if (st.journalOpen) return st.set({ journalOpen: false });
         if (!st.panel && !document.pointerLockElement) st.set({ pauseOpen: !st.pauseOpen });
         return;
       }
+      if (e.code === 'KeyJ' && !st.walk && !st.panel && !st.caseOpen && st.view?.stage === 'stage2') { if (document.pointerLockElement) document.exitPointerLock(); return st.set({ journalOpen: !st.journalOpen }); }
       if (modal && e.code !== 'KeyC') return;
       if (e.code === 'KeyC' && !st.walk && !st.panel) { if (document.pointerLockElement) document.exitPointerLock(); st.set({ caseOpen: !st.caseOpen }); }
       if (e.code === 'KeyG') st.openPanel('', 'guide', 'policy');

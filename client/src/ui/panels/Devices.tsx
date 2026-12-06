@@ -73,7 +73,8 @@ type Stage = 'watch' | 'tag' | 'bag';
 const STAGES: Stage[] = ['watch', 'tag', 'bag'];
 /** Where the player got to on each PC, so closing and reopening the pop-up does not start over. */
 const stageAt = new Map<string, Stage>();
-const tagSeen = new Set<string>();
+/** Asset tags the trainee has read off a tower this run (shown in the journal). */
+export const tagSeen = new Set<string>();
 
 /** The one instruction line of a stage. */
 function Step({ text }: { text: string }) {

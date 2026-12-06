@@ -54,6 +54,7 @@ interface Store {
   panel?: PanelId;
   panelArg?: string;
   caseOpen: boolean;
+  journalOpen: boolean;
   guideOpen: boolean;
   controlsOpen: boolean;
   settingsOpen: boolean;
@@ -113,6 +114,7 @@ export const useGame = create<Store>((set, get) => ({
   mode: 'solo',
   pairSeat: 'employee',
   caseOpen: false,
+  journalOpen: false,
   guideOpen: false,
   controlsOpen: false,
   settingsOpen: false,

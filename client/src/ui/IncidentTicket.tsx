@@ -74,8 +74,9 @@ export function IncidentTicket() {
   const finish = () => { useGame.getState().set({ ticketOpen: false }); closePanel(); void dispatch('CLOSE_CASE'); };
   const right = Object.values(res).filter(Boolean).length;
 
+  // a plain render function, not a component: a component made inside render remounts on every clock tick and eats clicks
   const Field = ({ k, label, opts, why }: { k: 'who' | 'tag' | 'ran' | 'acct'; label: string; opts: Opt[]; why: string }) => (
-    <fieldset className={`tk-field${filed ? (res[k] ? ' ok' : ' no') : ''}`}>
+    <fieldset key={k} className={`tk-field${filed ? (res[k] ? ' ok' : ' no') : ''}`}>
       <legend>{label}</legend>
       <div className="tk-opts">{opts.map((o) => (
         <button key={o.v} type="button" className={`tk-opt${f[k] === o.v ? ' on' : ''}`} aria-pressed={f[k] === o.v} onClick={() => set(k, o.v)} disabled={filed}>{o.label}</button>
@@ -95,10 +96,10 @@ export function IncidentTicket() {
         {!filed && <ol className="tk-pages" aria-label="Ticket pages">{['What happened', 'Who you spoke to', 'What you did'].map((x, i) => <li key={x} className={i === page ? 'on' : i < page ? 'done' : ''}>{x}</li>)}</ol>}
         <div className="tk-body">
           {(filed || page === 0) && <>
-          <Field k="who" label="Who opened the email?" opts={PEOPLE} why="Name the person, so IT can talk to them and check their PC." />
-          <Field k="tag" label="Which PC? (asset tag)" opts={TAGS} why="Three tags on this floor look alike. **The tag is how the next person finds the machine.**" />
-          <Field k="ran" label="Did the file run?" opts={RAN} why="**Opened is not ran.** The PC's own security record decides." />
-          <Field k="acct" label="The person's account" opts={ACCT} why="The sign-in record and any new sign-in method tell you." />
+          {Field({ k: "who", label: "Who opened the email?", opts: PEOPLE, why: "Name the person, so IT can talk to them and check their PC." })}
+          {Field({ k: "tag", label: "Which PC? (asset tag)", opts: TAGS, why: "Three tags on this floor look alike. **The tag is how the next person finds the machine.**" })}
+          {Field({ k: "ran", label: "Did the file run?", opts: RAN, why: "**Opened is not ran.** The PC's own security record decides." })}
+          {Field({ k: "acct", label: "The person's account", opts: ACCT, why: "The sign-in record and any new sign-in method tell you." })}
           </>}
           {(filed || page === 1) && (
             <fieldset className={`tk-field wide${filed ? (res.spoke ? ' ok' : ' no') : ''}`}>
@@ -123,7 +124,7 @@ export function IncidentTicket() {
           </fieldset>
           )}
         </div>
-        <footer className={`coach-foot${filed ? (right === 5 ? ' right' : ' wrong') : ''}`}>
+        <footer className={`coach-foot${filed ? (right === 6 ? ' right' : ' wrong') : ''}`}>
           <p className="coach-hint">{filed ? 'Filed. Next: your results.' : page === 0 ? (ready ? 'Next: who you spoke to.' : 'Answer all four.') : page === 1 ? 'Next: what you did.' : 'Check it once, then file it.'}</p>
           {!filed
             ? <div className="tk-btns">

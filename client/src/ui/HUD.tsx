@@ -4,6 +4,7 @@ import { MarcusGuide, marcusTip } from './MarcusGuide';
 import { portrait, portraitNow } from './portraits';
 import { IncidentTicket } from './IncidentTicket';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { fmt } from '@shared/time';
 import { DIFFICULTY } from '@shared/engine';
 import { PAYROLL_CLOSE } from '@shared/scenario/payrollFriday';
@@ -131,7 +132,11 @@ function Tools() {
 
 function CaseButton() {
   const enter = useEnter('case');
-  return <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ caseOpen: true })}>Case file <kbd>C</kbd></button>;
+  const stage2 = useGame((s) => s.view?.stage === 'stage2');
+  return <>
+    {stage2 && <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ journalOpen: true })}>Journal <kbd>J</kbd></button>}
+    <button className={`cam-case${enter}`} onClick={() => useGame.getState().set({ caseOpen: true })}>Case file <kbd>C</kbd></button>
+  </>;
 }
 
 /** Shown until the player has moved and looked once, then it steps aside. */
@@ -424,15 +429,18 @@ export function Caption() {
   if (!c || !captions) return null;
   const shown = c.text.slice(0, Math.ceil(c.text.length * c.typed));
   const narrator = c.id === 'narrator';
-  return (
-    <div aria-live="polite" className={`dialogue ${narrator ? 'narr' : ''}`} onClick={advance} style={{ ['--who' as string]: c.color }}>
+  // portalled to <body> so the line sits above every pop-up scrim instead of blurred behind it
+  const covered = !!document.querySelector('.scrim, .moment-scrim, .story');
+  return createPortal(
+    <div aria-live="polite" className={`dialogue ${narrator ? 'narr' : ''}${covered ? ' over' : ''}`} onClick={advance} style={{ ['--who' as string]: c.color }}>
       {narrator ? <NarratorMark /> : <Portrait key={c.id} id={c.id} speaking={c.typed < 1} label={`${c.speaker}${c.role ? `, ${c.role}` : ''}`} />}
       <div className="dbox">
         <div className="nameplate">{c.speaker}{c.role && <span> · {c.role}</span>}</div>
         <p>{shown}<span className="ghost">{c.text.slice(shown.length)}</span></p>
         {c.typed >= 1 && <span className="more">{c.queued ? '▼' : '■'} <kbd>Space</kbd></span>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

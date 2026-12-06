@@ -682,3 +682,8 @@ button.mode:active { transform: scale(.99); }
 @keyframes note-drop { from { opacity: 0; transform: translateY(10px) rotate(-.6deg); } }
 html.reduced .hud .toast { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hud .toast { animation: none; } }
+
+/* spoken lines ride above pop-ups (z 10–46); over a pop-up they sit at the top and never take its clicks */
+.dialogue { z-index: 60; }
+.dialogue.over { top: 14px; bottom: auto; pointer-events: none; width: min(760px, 92vw); }
+.dialogue.over .portrait { width: 64px; height: 64px; }
