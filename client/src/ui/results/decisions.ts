@@ -108,7 +108,7 @@ const SHORT: Record<string, string> = {
   'identify.who': 'who opened it', 'identify.where': 'where it came from', 'trace.vpn': 'the VPN alert', 'trace.tag': 'the asset tag',
   'pin.chain': 'the records that prove it', 'respond.blocked': 'the blocked file', 'respond.ran': 'the file that ran',
   'acct.callback': 'checking with the person', 'acct.lockout': 'locking the attacker out', 'mail.purge': 'the other inboxes', 'close.what': 'closing the case',
-  'ticket.who': 'who opened it', 'ticket.tag': 'the asset tag', 'ticket.ran': 'whether it ran', 'ticket.acct': 'the account', 'ticket.actions': 'what you did',
+  'ticket.who': 'who opened it', 'ticket.spoke': 'who you spoke to', 'ticket.tag': 'the asset tag', 'ticket.ran': 'whether it ran', 'ticket.acct': 'the account', 'ticket.actions': 'what you did',
   'self.spot': 'the signs it ran', 'self.window': 'the fake login box', 'self.pc': 'your PC after the click', 'self.reach': 'reaching IT', 'self.password': 'your typed password', 'self.tell': 'what you told IT',
 };
 function short(id: string) {

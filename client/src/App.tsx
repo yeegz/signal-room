@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
+import { PerformanceMonitor } from '@react-three/drei';
 import { STORIES } from '@shared/scenario/stories';
 import { RISK_WALK_INTRO } from '@shared/scenario/riskWalk';
 import { useGame } from './store';
@@ -16,6 +17,7 @@ import { ConsolePanel } from './ui/panels/Console';
 import { PhonePanel, TalkPanel } from './ui/panels/People';
 import { EndpointPanel, ClosetPanel, SparePanel, WallPanel } from './ui/panels/Devices';
 import { Sheet } from './ui/common';
+import { Guard } from './ui/Guard';
 import { Office } from './world/Office';
 import { Characters } from './world/Characters';
 import { Player, allInteractables } from './world/Player';
@@ -40,7 +42,21 @@ export function App() {
   return <Game />;
 }
 
+/** Shown if a pop-up breaks: the game keeps running and the player goes back to the office. */
+function PanelFailed() {
+  const close = () => useGame.getState().closePanel();
+  return (
+    <div className="scrim coach-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div className="coachcard" role="alertdialog" aria-label="This view could not open" style={{ maxWidth: 380, padding: 24 }}>
+        <p style={{ margin: '0 0 16px' }}>This view didn't load. Your progress is safe.</p>
+        <button className="btn primary" autoFocus onClick={close}>Back to the office</button>
+      </div>
+    </div>
+  );
+}
+
 function Game() {
+  const panelKey = useGame((s) => `${s.panel ?? ''}:${s.panelArg ?? ''}`);
   const stage = useGame((s) => s.view?.stage);
   const walkDone = useGame((s) => s.walkDone);
   const view = useGame((s) => s.view);
@@ -49,9 +65,9 @@ function Game() {
   if (stage === 'debrief') return <Debrief />;
   return (
     <>
-      <World />
+      <Guard name="world" fallback={() => <div className="office-loading" role="alert"><p>The 3D office stopped drawing. <button className="btn" onClick={() => location.reload()}>Reload</button></p></div>}><World /></Guard>
       <HUD />
-      <Panels />
+      <Guard key={panelKey} name="panel" fallback={() => <PanelFailed />}><Panels /></Guard>
       <Overlays />
       <StoryLayer />
       <Narration />
@@ -77,6 +93,19 @@ function Ticker() {
   return null;
 }
 
+/** While a pop-up covers the office, stop drawing it: the last frame stays on screen, and the GPU is free
+ *  for the pop-up (an interview runs its own 3D scene). Waits for the camera glide to land first. */
+function PauseWhenCovered() {
+  const setFrameloop = useThree((s) => s.setFrameloop);
+  const covered = useGame((s) => !!(s.panel || s.caseOpen || s.pauseOpen));
+  useEffect(() => {
+    if (!covered) { setFrameloop('always'); return; }
+    const id = window.setTimeout(() => setFrameloop('never'), 700);
+    return () => window.clearTimeout(id);
+  }, [covered, setFrameloop]);
+  return null;
+}
+
 /** Mounts only once everything inside the scene's Suspense has loaded; waits two frames so the first image is drawn. */
 function SceneReady({ onReady }: { onReady: () => void }) {
   useEffect(() => {
@@ -91,6 +120,8 @@ function World() {
   const quality = useGame((s) => s.settings.quality);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+  const [lost, setLost] = useState(false);
+  if (lost) return <div className="office-loading" role="alert"><p>The 3D office stopped drawing. <button className="btn" onClick={() => location.reload()}>Reload</button></p></div>;
   return (
     <>
     {!ready && <div className="office-loading" role="status"><p>Loading the office…</p></div>}
@@ -100,6 +131,7 @@ function World() {
         dpr={quality === 'high' ? [1, 1.75] : [1, 1.25]}
         camera={{ fov: 68, near: 0.05, far: 60, position: [-1.3, 1.62, 1.55] }}
         gl={{ antialias: false, powerPreference: 'high-performance' }}
+        onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true); }, { once: true })}
       >
         <Suspense fallback={null}>
           <Office />
@@ -109,6 +141,9 @@ function World() {
           <SceneReady onReady={onReady} />
         </Suspense>
         <Player />
+        <PauseWhenCovered />
+        {/* a laptop that can't hold a smooth frame rate on High drops to Low once (no shadows, ambient occlusion or multisampling) */}
+        {quality === 'high' && <PerformanceMonitor flipflops={1} onDecline={() => useGame.getState().setSettings({ quality: 'low' })} />}
       </Canvas>
       <Ticker />
     </div>

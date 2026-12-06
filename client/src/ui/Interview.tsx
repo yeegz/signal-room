@@ -8,6 +8,7 @@ import { TRAINEE } from '@shared/scenario/payrollFriday';
 import { closePanel, dispatch, plainText, Rich, useView } from './common';
 import { useGame } from '../store';
 import { OUTFITS } from '../world/Characters';
+import { Guard } from './Guard';
 import { CAST, headBox, portrait, portraitNow } from './portraits';
 import { hasIv, sayIv, stopIv } from '../ivVoice';
 import { learned } from './learned';
@@ -205,7 +206,7 @@ type Measure = { top: number; bottom: number; cx: number; cz: number };
  * a reaction) and eases to a still pose a few seconds after, so nothing loops forever.
  */
 function Figure({ file, colors, pos, rotY, talking, beat, wake, onMeasure, manner }: { file: string; colors: Record<string, string>; pos: THREE.Vector3; rotY: number; talking?: boolean; beat?: Beat; wake?: number; onMeasure?: (m: Measure) => void; manner?: Who }) {
-  const { scene, animations } = useGLTF(`/assets/characters/${file}.glb`);
+  const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}assets/characters/${file}.glb`);
   const model = useMemo(() => {
     const m = skeletonClone(scene) as THREE.Object3D;
     m.traverse((o) => {
@@ -356,9 +357,12 @@ function Stage({ who, shot, talking, beat, facing, wake }: { who: Who; shot: Sho
   const colors = OUTFITS[who] ?? CAST[who]?.colors ?? {};
   const [measure, setMeasure] = useState<Measure>({ top: 1.72, bottom: 1.22, cx: 0, cz: 0.05 });
   const key = poseFor('wide', measure).pos;
+  // the GPU can drop this second 3D view under memory pressure: say so instead of leaving a dead canvas
+  const [lost, setLost] = useState(false);
+  if (lost) throw new Error('interview 3D view lost its GPU context');
   return (
-    <Canvas className="iv-canvas" dpr={[1, 1.75]} gl={{ alpha: true, antialias: true }} camera={{ fov: FOV, near: 0.05, far: 20, position: [0.4, 1.45, 1.4] }}
-      onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.12; gl.setClearColor(0x000000, 0); }}>
+    <Canvas className="iv-canvas" dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 20, position: [0.4, 1.45, 1.4] }}
+      onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true); }, { once: true }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.12; gl.setClearColor(0x000000, 0); }}>
       <hemisphereLight args={['#fff1e0', '#2a2622', 0.85]} />
       {/* soft key from the camera side, a low fill opposite, a faint warm edge from behind */}
       <directionalLight position={[key.x + 0.9, key.y + 1.2, key.z + 0.6]} intensity={2.3} color="#ffe9d2" />
@@ -516,7 +520,9 @@ export function Interview({ person }: { person: Who }) {
         <div className="iv-left">
           <div className="iv-stage">
             <div className="iv-backdrop" aria-hidden="true"><i className="w" /><i className="s" /><i className="m1" /><i className="m2" /><i className="p" /><i className="l" /><i className="d" /></div>
-            <Stage who={person} shot={shot} talking={talking} beat={beat} facing={facing} wake={typingKey + t.lines.length} />
+            <Guard name="interview-stage" fallback={() => <img className="iv-still" src={theirUrl} alt="" />}>
+              <Stage who={person} shot={shot} talking={talking} beat={beat} facing={facing} wake={typingKey + t.lines.length} />
+            </Guard>
           </div>
           <div className="iv-notes">
             {notes.length > 0 && <h3>Your notes</h3>}

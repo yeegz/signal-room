@@ -323,7 +323,7 @@ html.reduced .sr-result { animation: none; }
 
 /* stage footer: the one primary button, plus at most a quiet text link */
 .pp-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.sheet.paper .pp-foot .btn.primary { min-height: 48px; padding: 11px 22px; font-weight: 800; }
+.sheet.paper .pp-foot .btn.primary { min-height: 48px; padding: 11px 22px; font-weight: 800; justify-content: center; text-align: center; }
 .pp-link { appearance: none; background: none; border: 0; padding: 10px 2px; min-height: 44px; font: inherit; font-weight: 700; color: var(--ink-c2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 4px; border-radius: 8px; }
 .pp-link:hover { color: var(--ink-c); }
 

@@ -17,6 +17,7 @@ export const RULES: Record<string, { skill: Skill; rule: string }> = {
   'acct.lockout': { skill: 'Respond', rule: 'Lock an attacker out in order: **sign them out, remove their sign-in method, then reset the password**.' },
   'mail.purge': { skill: 'Respond', rule: '**Delete the scam email from every inbox** that got it, so nobody else opens it.' },
   // Lesson 1: after a mistake (opened the file), save yourself.
+  'ticket.spoke': { skill: 'Respond', rule: 'The ticket lists **who you spoke to**, so nobody is asked twice or missed.' },
   'ticket.who': { skill: 'Respond', rule: 'The ticket names **who opened it**, so IT knows who to talk to.' },
   'ticket.tag': { skill: 'Respond', rule: 'Write the **exact asset tag**. Look-alike tags send the next person to the wrong PC.' },
   'ticket.ran': { skill: 'Understand', rule: 'Record **ran or blocked from the PC\'s own record**, not from a guess.' },

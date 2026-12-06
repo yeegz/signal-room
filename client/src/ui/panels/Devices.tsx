@@ -236,11 +236,10 @@ export function SparePanel() {
   return (
     <Sheet paper title="Spare PC" onClose={closePanel} size="narrow">
       <div className="sheet-body">
-        <NextBar {...(!active
-          ? { text: seat !== 'trainee' ? 'IT decides who uses the spare. Tell your partner if it is free.' : 'Nothing to do with the spare yet.', idle: true }
-          : !v.spare.verified ? { text: 'Run each check. A spare only helps if it is **clean**.' }
-          : !moved ? { text: `**The spare is clean.** Move ${subj.first} onto it so they can keep working.` }
-          : { text: `${subj.first} is working on the spare. Nothing more to do here.`, idle: true })} />
+        {!active ? <NextBar text={seat !== 'trainee' ? 'IT decides who uses the spare. Tell your partner if it is free.' : 'Nothing to do with the spare yet.'} idle />
+          : !v.spare.verified ? <Step text="Run each check. A spare only helps if it is **clean**." />
+          : !moved ? <Step text={`**The spare is clean.** Move ${subj.first} onto it so they can keep working.`} />
+          : <NextBar text={`${subj.first} is working on the spare. Nothing more to do here.`} idle />}
         {active && !v.spare.verified && (
           <SpareCheck
             checks={[
@@ -251,12 +250,8 @@ export function SparePanel() {
             ]}
             onAllPassed={() => void dispatch('VERIFY_SPARE')} onSound={onSound} />
         )}
-        {active && !moved && (
-          <div className="pp-foot">
-            {v.spare.verified
-              ? <button className="btn primary" onClick={() => dispatch('MOVE_TO_SPARE', v.subject)}>Move {subj.first} to the spare</button>
-              : <button className="pp-link" onClick={() => dispatch('MOVE_TO_SPARE', v.subject)}>Move {subj.first} without checking</button>}
-          </div>
+        {active && v.spare.verified && !moved && (
+          <div className="pp-foot"><button className="btn primary" onClick={() => dispatch('MOVE_TO_SPARE', v.subject)}>Move {subj.first} to the spare</button></div>
         )}
         {active && v.evidence.some((e) => e.source === 'spare.pc') && <details className="sr-more"><summary>Spare PC record</summary><EvidenceFrom sources={['spare.pc']} /></details>}
       </div>

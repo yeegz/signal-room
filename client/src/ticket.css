@@ -26,3 +26,10 @@
 .tk-btns { display: flex; gap: 8px; }
 .tk .coach-btn.ghost { background: #fff; color: var(--ink-c); border-color: var(--rule); box-shadow: none; }
 @media (max-width: 720px) { .tk-body, .tk-acts { grid-template-columns: 1fr; } .tk-head { flex-direction: column; align-items: start; } }
+
+/* Three short pages instead of one wall: what happened, who you spoke to, what you did. */
+.tk-pages { display: flex; gap: 6px; list-style: none; margin: 0 22px 4px; padding: 0; counter-reset: tkp; }
+.tk-pages li { flex: 1; counter-increment: tkp; font-size: .82em; font-weight: 600; color: var(--ink-c2, #6b6458); padding-top: 8px; border-top: 3px solid var(--rule, #e2dccd); }
+.tk-pages li::before { content: counter(tkp) ". "; }
+.tk-pages li.on { color: var(--ink-c, #1f2a33); border-top-color: var(--jade, #3f8f72); }
+.tk-pages li.done { border-top-color: color-mix(in srgb, var(--jade, #3f8f72) 45%, transparent); }

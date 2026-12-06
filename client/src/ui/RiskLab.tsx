@@ -576,18 +576,18 @@ function LabSpot({ run, kick, points, onAnswer, onDone }: { run: LabRun; kick: s
     body = (
       <div className="coach-stage" key={e.id}>
         <p className="coach-tag">{kick} · Spot</p>
-        <h2 className="coach-q">Part of the attack, or ordinary?</h2>
+        <h2 className="coach-q">Part of this attack, or something you'd see on a normal day?</h2>
         {i === 0 && <p className="coach-note">You are on call. {person} is the person most likely involved.</p>}
         <figure className="slip">
           <figcaption className="slip-head"><b>{e.source}</b><span>{e.clock}</span></figcaption>
           <pre className="slip-raw">{e.line}</pre>
         </figure>
-        <Choices items={[{ key: 'a', label: 'Part of the attack' }, { key: 'o', label: 'Ordinary, not a risk' }]} pick={pick} onPick={setPick}
+        <Choices items={[{ key: 'a', label: 'Part of this attack' }, { key: 'o', label: 'Normal day, not a risk' }]} pick={pick} onPick={setPick}
           verdictFor={verdict ? (n) => (n === pick ? (verdict.ok ? 'right' : 'wrong') : 'dim') : undefined} />
       </div>
     );
     foot = verdict
-      ? <VerdictView v={verdict}><button ref={btn} className="coach-btn" onClick={next}>{i >= steps.length - 1 ? 'Next: where did it start?' : 'Continue'}<kbd>Enter</kbd></button></VerdictView>
+      ? <VerdictView v={verdict}><button ref={btn} className="coach-btn" onClick={next}>{i >= steps.length - 1 ? 'Next: how did they get in?' : 'Continue'}<kbd>Enter</kbd></button></VerdictView>
       : <><p className="coach-hint">Pick one (keys 1–2).</p><button className="coach-btn" disabled={pick === undefined} onClick={check}>Check<kbd>Enter</kbd></button></>;
   }
   return (
@@ -685,8 +685,8 @@ function LabUnderstand({ run, kick, points, setEntry, onCheck, onDone }: { run: 
     body = (
       <div className="coach-stage" key="entry">
         <p className="coach-tag">{kick} · Understand</p>
-        <h2 className="coach-q">Where did it start?</h2>
-        <p className="coach-note">Pick the first step. Later steps are symptoms; the start is what you fix so it can't happen again.</p>
+        <h2 className="coach-q">Where did the attacker first get in?</h2>
+        <p className="coach-note">Not the first thing that happened: the first thing that <b>gave them access</b>. That is what you fix so it can't happen again.</p>
         <Choices many={options.length > 4} items={options.map((s) => ({ key: s.id, label: stepName(s.label) }))} pick={pick} onPick={setPick} verdictFor={vFor} />
       </div>
     );
@@ -695,12 +695,12 @@ function LabUnderstand({ run, kick, points, setEntry, onCheck, onDone }: { run: 
     body = (
       <div className="coach-stage" key={`check-${step.s.id}`}>
         <p className="coach-tag">{kick} · Understand</p>
-        <h2 className="coach-q">Did this step happen in this run?</h2>
+        <h2 className="coach-q">Did this step get through this time?</h2>
         <figure className="slip lc-paper">
           <figcaption className="slip-head"><b>{stepName(step.s.label)}</b></figcaption>
           <p className="slip-plain">{step.s.plain}</p>
         </figure>
-        <Choices items={[{ key: 'y', label: 'Yes, it happened' }, { key: 'n', label: 'No, it was stopped or never got that far' }]} pick={pick} onPick={setPick} verdictFor={vFor} />
+        <Choices items={[{ key: 'y', label: 'Yes, it got through' }, { key: 'n', label: 'No, it was stopped or never got that far' }]} pick={pick} onPick={setPick} verdictFor={vFor} />
       </div>
     );
     foot = checkFoot(2);

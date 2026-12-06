@@ -83,7 +83,7 @@ export function Narration() {
     if (view.stage === 'stage1' && mode !== 'coop' && view.stage1.claimsSent) { speak('n.lure.arrive'); return; }
     if (view.stage === 'stage1' && mode !== 'coop') speak('n.intro.solo');
     if (view.stage === 'stage1' && mode === 'coop') speak('n.intro.coop');
-    if (view.stage === 'stage2' && mode !== 'coop') speak('m.voicemail.1');
+    if (view.stage === 'stage2' && mode !== 'coop' && view.tutorial.steps !== 'hands') speak('m.voicemail.1');
   }, [story, view, walk, mode]);
 
   // react to choices and live events
@@ -96,7 +96,7 @@ export function Narration() {
         if (h.actionType === 'BEGIN_STAGE2') {
           if (!view.stage1.reported) speak('n.ignored');
           speak(mode === 'coop' ? 'n.handover.coop' : 'n.handover.solo');
-          if (mode !== 'coop') speak('m.voicemail.1');
+          if (mode !== 'coop' && view.tutorial.steps !== 'hands') speak('m.voicemail.1');
         }
         const first = ACTION_FIRST[h.actionType]?.(view);
         if (first) speak(first);

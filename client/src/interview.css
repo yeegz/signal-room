@@ -108,3 +108,4 @@
 }
 html.reduced .iv-card, html.reduced .iv-card * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .iv-card, .iv-card * { animation: none !important; } }
+.iv-still { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: 62% 30%; }

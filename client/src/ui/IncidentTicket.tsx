@@ -23,7 +23,9 @@ export function IncidentTicket() {
   const [f, setF] = useState<Record<string, string>>({});
   const [did, setDid] = useState<Set<string>>(new Set());
   const [filed, setFiled] = useState(false);
-  useEffect(() => { if (open) { setF({}); setDid(new Set()); setFiled(false); sfx('ui-select', { volume: 0.4 }); } }, [open]);
+  const [spoke, setSpoke] = useState<Set<string>>(new Set());
+  const [page, setPage] = useState(0);
+  useEffect(() => { if (open) { setF({}); setDid(new Set()); setSpoke(new Set()); setPage(0); setFiled(false); sfx('ui-select', { volume: 0.4 }); } }, [open]);
 
   const truth = useMemo(() => {
     if (!v) return undefined;
@@ -47,6 +49,8 @@ export function IncidentTicket() {
   if (!open || !v || !truth) return null;
   const set = (k: string, x: string) => !filed && setF((o) => ({ ...o, [k]: x }));
   const toggle = (id: string) => !filed && setDid((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const toggleSpoke = (id: string) => !filed && setSpoke((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const talked = new Set(v.interviewed ?? []);
   const ready = ['who', 'tag', 'ran', 'acct'].every((k) => f[k]);
   const missed = truth.actions.filter((a) => a.done && !did.has(a.id));
   const claimed = truth.actions.filter((a) => !a.done && did.has(a.id));
@@ -55,6 +59,7 @@ export function IncidentTicket() {
     tag: f.tag === truth.tag,
     ran: truth.ran !== undefined && f.ran === truth.ran,
     acct: truth.acct !== undefined && f.acct === truth.acct,
+    spoke: ['rin', 'amina', 'daniel'].every((p) => talked.has(p) === spoke.has(p)),
     actions: missed.length === 0 && claimed.length === 0,
   };
   const file = () => {
@@ -62,8 +67,8 @@ export function IncidentTicket() {
     setFiled(true);
     for (const [k, ok] of Object.entries(res)) void dispatch('ANSWER', `ticket.${k}`, ok ? 'right' : 'wrong');
     // What you wrote is your finding: the case file records it, right or wrong.
-    if (f.ran !== undefined) void dispatch('ASSESS', 'endpoint', f.ran ? 'executed' : 'blocked');
-    if (f.acct !== undefined) { void dispatch('ASSESS', 'account', f.acct ? 'compromised' : 'legitimate'); void dispatch('ASSESS', 'outbound', f.acct ? 'attacker' : 'legitimate'); }
+    if (f.ran !== undefined) void dispatch('ASSESS', 'endpoint', f.ran === 'ran' ? 'executed' : 'blocked');
+    if (f.acct !== undefined) { const taken = f.acct === 'taken'; void dispatch('ASSESS', 'account', taken ? 'compromised' : 'legitimate'); void dispatch('ASSESS', 'outbound', taken ? 'attacker' : 'legitimate'); }
     if (Object.values(res).every(Boolean)) chime(); else sfx('error-2', { volume: 0.4 });
   };
   const finish = () => { useGame.getState().set({ ticketOpen: false }); closePanel(); void dispatch('CLOSE_CASE'); };
@@ -86,12 +91,27 @@ export function IncidentTicket() {
           <div><span className="tk-no">INC-1206-0412</span><h2>Incident ticket</h2></div>
           <dl className="tk-meta"><div><dt>Opened</dt><dd>16:42</dd></div><div><dt>Now</dt><dd>{fmt(v.clock, false)}</dd></div><div><dt>Handler</dt><dd>Arif Hakim</dd></div></dl>
         </header>
-        <p className="tk-intro">{filed ? <>Checked against the evidence: <b>{right} of 5</b> right.</> : <>Write down what happened, <b>from what you found</b>. Whoever picks this up on Monday only knows what you write here.</>}</p>
+        <p className="tk-intro">{filed ? <>Checked against the evidence: <b>{right} of 6</b> right.</> : page === 0 ? <>Write down what happened, <b>from what you found</b>. Whoever picks this up on Monday only knows what you write here.</> : page === 1 ? <>Who did you <b>speak to</b>? The next shift will want to ask them too.</> : <>What did you <b>do</b>? Tick only what you actually did.</>}</p>
+        {!filed && <ol className="tk-pages" aria-label="Ticket pages">{['What happened', 'Who you spoke to', 'What you did'].map((x, i) => <li key={x} className={i === page ? 'on' : i < page ? 'done' : ''}>{x}</li>)}</ol>}
         <div className="tk-body">
+          {(filed || page === 0) && <>
           <Field k="who" label="Who opened the email?" opts={PEOPLE} why="Name the person, so IT can talk to them and check their PC." />
           <Field k="tag" label="Which PC? (asset tag)" opts={TAGS} why="Three tags on this floor look alike. **The tag is how the next person finds the machine.**" />
           <Field k="ran" label="Did the file run?" opts={RAN} why="**Opened is not ran.** The PC's own security record decides." />
           <Field k="acct" label="The person's account" opts={ACCT} why="The sign-in record and any new sign-in method tell you." />
+          </>}
+          {(filed || page === 1) && (
+            <fieldset className={`tk-field wide${filed ? (res.spoke ? ' ok' : ' no') : ''}`}>
+              <legend>Who you spoke to</legend>
+              <ul className="tk-acts">{PEOPLE.map((p) => (
+                <li key={p.v}><label className={`${spoke.has(p.v) ? 'on' : ''}${filed && talked.has(p.v) !== spoke.has(p.v) ? ' wrong' : ''}`}>
+                  <input type="checkbox" checked={spoke.has(p.v)} onChange={() => toggleSpoke(p.v)} disabled={filed} /><span>{p.label}</span>
+                </label></li>
+              ))}</ul>
+              {filed && <p className="tk-why"><Rich text={res.spoke ? '**Recorded honestly.** The next shift knows who has already been asked.' : `You spoke to **${[...talked].map((p) => PEOPLE.find((x) => x.v === p)?.label.split(',')[0]).filter(Boolean).join(', ') || 'nobody'}**. The record should match.`} /></p>}
+            </fieldset>
+          )}
+          {(filed || page === 2) && (
           <fieldset className={`tk-field wide${filed ? (res.actions ? ' ok' : ' no') : ''}`}>
             <legend>What you did (tick only what you actually did)</legend>
             <ul className="tk-acts">{truth.actions.map((a) => (
@@ -101,11 +121,19 @@ export function IncidentTicket() {
             ))}</ul>
             {filed && <p className="tk-why">{res.actions ? <Rich text="**An honest record.** Everything you did, nothing you didn't." /> : <Rich text={[missed.length ? `You did this but left it out: **${missed.map((m) => m.label).join('; ')}**.` : '', claimed.length ? `You ticked something you never did: **${claimed.map((m) => m.label).join('; ')}**.` : ''].filter(Boolean).join(' ') + ' A ticket is evidence too: it must match what happened.'} />}</p>}
           </fieldset>
+          )}
         </div>
         <footer className={`coach-foot${filed ? (right === 5 ? ' right' : ' wrong') : ''}`}>
-          <p className="coach-hint">{filed ? 'Filed. Next: your results.' : ready ? 'Check it once, then file it.' : 'Fill in all four questions.'}</p>
+          <p className="coach-hint">{filed ? 'Filed. Next: your results.' : page === 0 ? (ready ? 'Next: who you spoke to.' : 'Answer all four.') : page === 1 ? 'Next: what you did.' : 'Check it once, then file it.'}</p>
           {!filed
-            ? <div className="tk-btns"><button className="coach-btn ghost" onClick={() => useGame.getState().set({ ticketOpen: false })}>Not yet</button><button className="coach-btn" disabled={!ready} onClick={file}>File the ticket</button></div>
+            ? <div className="tk-btns">
+                {page === 0
+                  ? <button className="coach-btn ghost" onClick={() => useGame.getState().set({ ticketOpen: false })}>Not yet</button>
+                  : <button className="coach-btn ghost" onClick={() => setPage(page - 1)}>Back</button>}
+                {page < 2
+                  ? <button className="coach-btn" disabled={page === 0 && !ready} onClick={() => setPage(page + 1)}>Next</button>
+                  : <button className="coach-btn" onClick={file}>File the ticket</button>}
+              </div>
             : <button className="coach-btn" onClick={finish}>Close the case</button>}
         </footer>
       </section>
