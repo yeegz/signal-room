@@ -2,6 +2,10 @@
 
 **Hands-on security training for new staff and IT trainees.** It runs as a short training week: seven lessons over four days, all in one fictional office. Each lesson teaches one skill one step at a time, checks your thinking with clear right/wrong feedback, and ends with points out of 100 so you can see yourself improve from try to try.
 
+**Play it:** https://yousofselim.com/signal-room/ (desktop Chrome or Edge; Lesson 1 takes about 8 minutes)
+**Walkthrough video:** [docs/video/signal-room-lesson1.mp4](docs/video/signal-room-lesson1.mp4)
+**Pitch deck:** [docs/Signal-Room-pitch.pptx](docs/Signal-Room-pitch.pptx)
+
 > Hackathon theme: *build a tool that helps someone spot, understand, or respond to a security risk.*
 > Signal Room covers all three. The player **spots** a payroll scam, **understands** how far it got using real-style evidence, and **responds** at the right scope without shutting down the office.
 
@@ -21,7 +25,9 @@ You always play the IT trainee on call. What the staff did has already happened 
 
 ## What it feels like
 
-- **One question at a time.** At the security desk a paper card shows one record with the key fact highlighted, one question and a few big choices. You press Check and get *Right* or *Not quite* with the reason, then Continue.
+- **Do it, don't pick it.** Lessons 1 and 2 are a path of ten hands-on steps: talk to Rin and Amina, watch what the file did on the PC, bag and seal the evidence, pull only the matching cable, remove the attacker's phone and sessions, delete the hidden inbox rule, purge the email from every inbox, and move Rin to a checked spare PC.
+- **Keep a journal.** Press **J** at any time: the asset tag you read, every tag, PC name, device, session, IP address and domain from the records you opened, what each person told you, and what you did.
+- **Write it up.** The case ends with an incident ticket, graded field by field against what you actually found and did.
 - **Talk to people.** Interview the staff face to face, choose your questions, and see the useful lines marked and saved to your notes.
 - **Use your hands.** Pull the right cable in the network closet, turn a PC round to find its asset tag, drag evidence into a bag and seal it, and press the spare PC's check buttons. Every drag also has a button or key.
 - **Look closely.** Open desk drawers, check keyboards, and look at people's screens. If you're stuck in the risk walk, the thing you're missing glows.
@@ -32,7 +38,7 @@ You always play the IT trainee on call. What the staff did has already happened 
 - **Pick a view** with the buttons at the bottom of the screen or the keys **1 to 5**, like switching security cameras.
 - **Click** anything you see to use it.
 - The card at the top left always says the **one next step**. **Take me there** moves the camera and opens the right screen.
-- **H** gives a hint. Number keys pick an answer and **Enter** checks it.
+- **J** opens your journal, **C** the case file, **H** gives a hint.
 
 There's no aiming and no required walking. If you want to walk around, use W A S D or the arrow keys, and swipe or drag to look.
 

@@ -399,3 +399,13 @@ html.reduced .wk-disc-face, html.reduced .sr-press, html.reduced .sr-arrow { tra
 .jr-h { margin: 4px 0 0; font-size: 1em; }
 @media (max-width: 520px) { .jr-facts > div { grid-template-columns: 1fr; gap: 6px; } .jr-hero { flex-direction: column; align-items: flex-start; } }
 .scrim:has(.jr) { z-index: 50; }
+
+/* Dark mode for every light pop-up (paper sheets, coach cards, the ticket, interviews, results).
+   The light theme is inverted as a whole, so contrast relationships stay what they were; pictures,
+   portraits and the 3D views are flipped back so they keep their real colours. */
+.sheet.paper, .coachcard, .storycard.sr-paper { filter: invert(.93) hue-rotate(180deg); }
+.sheet.paper :is(img, canvas, video, picture), .coachcard :is(img, canvas, video, picture), .storycard.sr-paper :is(img, canvas, video, picture) { filter: invert(1) hue-rotate(180deg); }
+.sheet.paper, .coachcard { box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+
+.story .storycard .mb-line, .story .storycard .mb-line * { color: #1d2630; opacity: 1; -webkit-text-fill-color: #1d2630; }
+.mb-who span span { color: #4f5b66; }

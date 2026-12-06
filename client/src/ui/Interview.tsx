@@ -79,7 +79,7 @@ function rinScript(c: Ctx): Topic[] {
         { id: 'iv.rin.q.rightafter', label: 'Anchor to the moment', good: true, text: 'What did you see right after you opened it?' },
         { id: 'iv.rin.q.virus', label: 'Leading', text: 'So you got a virus?' }],
         answer: (q) => q === 'iv.rin.q.virus' ? { id: 'iv.rin.a.dunno', text: "I don't know! Did I?", react: 'worried', next: { id: 'iv.rin.q.rightafter', label: 'Anchor to the moment', good: true, text: 'What did you see right after you opened it?' } } : after[c.saw] },
-      { id: 'device', after: 'open', asks: [{ id: 'iv.rin.q.device', text: 'Have you signed in anywhere else today?' }],
+      { id: 'device', after: 'open', asks: [{ id: 'iv.rin.q.device', good: true, text: 'Have you signed in anywhere else today?' }],
         answer: () => ({ id: 'iv.rin.a.device', text: 'Only my iPhone. At **4:41** I checked the payroll calendar on it.', react: 'nod', facts: [{ id: 'phone', text: 'Rin: the **16:41 sign-in was her own iPhone**.' }] }) },
     ];
   }
@@ -119,7 +119,7 @@ function aminaScript(c: Ctx): Topic[] {
         answer: () => c.saw === 'typed'
           ? { id: 'iv.amina.a.after.B', text: 'A window asked me to re-verify my Merbau login, so **I typed my password**. Then the file vanished.', react: 'worried', facts: [{ id: 'saw', text: 'Amina saw a "re-verify your login" window and **typed her password**.' }] }
           : { id: 'iv.amina.a.after.A', text: 'A message said it was **blocked**. Then the file vanished.', react: 'tilt', facts: [{ id: 'saw', text: 'Amina saw a **"blocked" message**, then the file vanished.' }] } },
-      { id: 'device', after: 'open', asks: [{ id: 'iv.amina.q.device', text: 'Have you signed in anywhere else today?' }],
+      { id: 'device', after: 'open', asks: [{ id: 'iv.amina.q.device', good: true, text: 'Have you signed in anywhere else today?' }],
         answer: () => c.saw === 'typed'
           ? { id: 'iv.amina.a.device.B', text: 'Only this PC and my iPhone. At **4:41** I checked the payroll calendar on the phone.', react: 'glance', facts: [{ id: 'phone', text: 'Amina: the **16:41 sign-in was her own iPhone**.' }] }
           : { id: 'iv.amina.a.device.A', text: 'Just my iPhone. At **4:41** I checked the payroll calendar at the café downstairs.', react: 'glance', facts: [{ id: 'phone', text: 'Amina: the **16:41 sign-in was her own iPhone**.' }] } },
@@ -466,6 +466,9 @@ export function Interview({ person }: { person: Who }) {
     return () => { alive.current = false; clearTimeout(id); stopIv(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const t = talkOf(person, ctx);
+  // keep the newest line in view as the conversation grows (the whole conversation stays on screen)
+  const chatRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = chatRef.current; if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); }, [t.lines.length, busy, typingKey]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); closePanel(); } };
     window.addEventListener('keydown', k, true);
@@ -569,7 +572,7 @@ export function Interview({ person }: { person: Who }) {
             <div className="iv-name"><b>{NAMES[person]}</b><span>{JOBS[person]}</span></div>
           </div>
 
-          <div className="iv-chat" aria-live="polite">
+          <div className="iv-chat" aria-live="polite" ref={chatRef}>
             {history.length > 0 && (
               <>{history.map((l, i) => line(l, i, false))}</>
             )}

@@ -1,352 +1,366 @@
 [
-  {
-    "id": "n.intro.solo",
-    "speaker": "narrator",
-    "text": "This is Rin. It is Friday afternoon at Merbau University, it is Rin's first day in Payroll, and Rin has one simple goal: reach the weekend without incident. A lovely goal. Let's see how it holds up.",
-    "file": "n.intro.solo.mp3",
-    "duration": 16.05
-  },
-  {
-    "id": "n.intro.coop",
-    "speaker": "narrator",
-    "text": "Two people, one Friday afternoon. Rin, new to Payroll, keeps an eye on the inbox. Arif, the IT trainee, keeps an eye on everything else. Talk to each other. It helps more than you'd think.",
-    "file": "n.intro.coop.mp3",
-    "duration": 16.1
-  },
-  {
-    "id": "n.lure.arrive",
-    "speaker": "narrator",
-    "text": "Sixteen thirty-one. An email arrives: the December payroll schedule, action needed, with a zip file attached. Urgent, on a Friday, just before the cut-off. Nothing unusual about that at all.",
-    "file": "n.lure.arrive.mp3",
-    "duration": 14.83
-  },
-  {
-    "id": "n.lure.sender",
-    "speaker": "narrator",
-    "text": "Rin looks closer at the sender. Merbau payroll... except the last letter L is actually the number one. A small detail. In emails like this, the small detail is usually the whole story.",
-    "file": "n.lure.sender.mp3",
-    "duration": 12.64
-  },
-  {
-    "id": "n.verify.directory",
-    "speaker": "narrator",
-    "text": "Rin looks up the Payroll Office in the staff directory, and calls extension forty-four ten. A number Rin found, not one the email handed over. Very sensible.",
-    "file": "n.verify.directory.mp3",
-    "duration": 13.37
-  },
-  {
-    "id": "n.verify.hotline",
-    "speaker": "narrator",
-    "text": "Rin calls the hotline number printed in the email. And the email, it turns out, speaks very highly of itself. They usually do.",
-    "file": "n.verify.hotline.mp3",
-    "duration": 8.98
-  },
-  {
-    "id": "n.verify.reply",
-    "speaker": "narrator",
-    "text": "Rin replies to the sender to ask if it's genuine. Which is a bit like asking a stranger at the door whether they're really the plumber. They will always say yes.",
-    "file": "n.verify.reply.mp3",
-    "duration": 9.79
-  },
-  {
-    "id": "n.open.blocked",
-    "speaker": "narrator",
-    "text": "Rin opens the zip. Thankfully, the system blocks it before anything runs. That was luck, not a plan... but the next step is the same either way. Tell IT.",
-    "file": "n.open.blocked.mp3",
-    "duration": 12.6
-  },
-  {
-    "id": "n.open.reverify",
-    "speaker": "narrator",
-    "text": "The attachment is open, and only now does Rin start to wonder. That's alright. Check with the Payroll Office through the directory, and tell IT what happened. Wondering late is still far better than never wondering.",
-    "file": "n.open.reverify.mp3",
-    "duration": 15.31
-  },
-  {
-    "id": "n.typed.password",
-    "speaker": "narrator",
-    "text": "Rin typed their password into the page that appeared. It happens to careful people every single day. What matters now is speed. Report it, and change that password from a device you trust.",
-    "file": "n.typed.password.mp3",
-    "duration": 13.03
-  },
-  {
-    "id": "n.closed.reverify",
-    "speaker": "narrator",
-    "text": "Rin closes the email without opening anything, and checks with the Payroll Office the proper way. Patience. Deeply unglamorous. Remarkably effective.",
-    "file": "n.closed.reverify.mp3",
-    "duration": 12.77
-  },
-  {
-    "id": "n.report.afterclick",
-    "speaker": "narrator",
-    "text": "Rin presses Report, and tells IT exactly what was opened. That's the hard part, and Rin did it. An honest, early report turns a bad click into a small problem, instead of a big one.",
-    "file": "n.report.afterclick.mp3",
-    "duration": 13.45
-  },
-  {
-    "id": "n.report.clean",
-    "speaker": "narrator",
-    "text": "Rin reports the email without touching the attachment. Quick, clean, and completely boring. In security, that's the highest compliment there is.",
-    "file": "n.report.clean.mp3",
-    "duration": 12.71
-  },
-  {
-    "id": "n.ignored",
-    "speaker": "narrator",
-    "text": "Rin decides to ignore the email and carry on. Peaceful. But the next person might not ignore it, and IT can only stop what someone reports.",
-    "file": "n.ignored.mp3",
-    "duration": 11.49
-  },
-  {
-    "id": "n.handover.solo",
-    "speaker": "narrator",
-    "text": "Rin's part is done. Now we join Arif, the IT trainee on the security desk, just as the report lands. Arif's quiet Friday is about to become less quiet.",
-    "file": "n.handover.solo.mp3",
-    "duration": 13.47
-  },
-  {
-    "id": "n.handover.coop",
-    "speaker": "narrator",
-    "text": "Rin's report lands on the security desk. Arif, you're up. Rin, stay close. Arif will need to know exactly what you saw.",
-    "file": "n.handover.coop.mp3",
-    "duration": 11.22
-  },
-  {
-    "id": "n.edr.read",
-    "speaker": "narrator",
-    "text": "Arif reads the endpoint alert. One machine, one suspicious process, started from a zip file in Downloads. Before doing anything dramatic, Arif notes which machine it is.",
-    "file": "n.edr.read.mp3",
-    "duration": 16.94
-  },
-  {
-    "id": "n.isolate.right",
-    "speaker": "narrator",
-    "text": "Arif checks the tag twice, and isolates UA-1147, Rin's machine. Correct. Those tags really do look alike.",
-    "file": "n.isolate.right.mp3",
-    "duration": 8.84
-  },
-  {
-    "id": "n.isolate.wrong",
-    "speaker": "narrator",
-    "text": "Arif isolates UA-1417. That's Amina's machine, in the middle of payroll. An easy mix-up; the tags are nearly twins. Bring it back, check again, and isolate the right one.",
-    "file": "n.isolate.wrong.mp3",
-    "duration": 17.89
-  },
-  {
-    "id": "n.isolate.unneeded",
-    "speaker": "narrator",
-    "text": "Arif isolates a machine that was perfectly healthy. Caution is good, but every machine taken offline is somebody's afternoon. Check the evidence first.",
-    "file": "n.isolate.unneeded.mp3",
-    "duration": 12.13
-  },
-  {
-    "id": "n.uplink",
-    "speaker": "narrator",
-    "text": "Arif reaches for the FLOOR-3 uplink. That would cut off the entire floor, and the backup due at 16:44. Isolate the one machine... not the building.",
-    "file": "n.uplink.mp3",
-    "duration": 12.92
-  },
-  {
-    "id": "n.revoke.only",
-    "speaker": "narrator",
-    "text": "Arif revokes the active sessions. A tidy start. But the attacker added their own authenticator, and while it's still there, a revoked session is just an invitation to sign in again.",
-    "file": "n.revoke.only.mp3",
-    "duration": 12.31
-  },
-  {
-    "id": "n.attacker.returns",
-    "speaker": "narrator",
-    "text": "And... they're back. Signed in again, using the authenticator they registered. Remove the method first, then revoke the sessions. The order matters.",
-    "file": "n.attacker.returns.mp3",
-    "duration": 14.6
-  },
-  {
-    "id": "n.method.removed",
-    "speaker": "narrator",
-    "text": "Arif removes the authenticator the attacker added, then revokes the sessions. The door is shut, and their key no longer fits. That's the difference.",
-    "file": "n.method.removed.mp3",
-    "duration": 9.44
-  },
-  {
-    "id": "n.preserve",
-    "speaker": "narrator",
-    "text": "Before isolating, Arif saves the triage evidence. Processes, connections, the alert itself. Future Arif will be very grateful to present Arif.",
-    "file": "n.preserve.mp3",
-    "duration": 10.88
-  },
-  {
-    "id": "n.spare.unverified",
-    "speaker": "narrator",
-    "text": "Arif hands over the spare machine without a health check. It's probably fine. 'Probably' is doing a lot of work in that sentence. Check it first.",
-    "file": "n.spare.unverified.mp3",
-    "duration": 10.5
-  },
-  {
-    "id": "n.payroll.submitted",
-    "speaker": "narrator",
-    "text": "Payroll goes out before the cut-off. Nobody outside this office will ever know how close it was. Which is exactly how it should be.",
-    "file": "n.payroll.submitted.mp3",
-    "duration": 7.79
-  },
-  {
-    "id": "n.payroll.missed",
-    "speaker": "narrator",
-    "text": "Payroll missed the five o'clock cut-off. It's not the end of the world. It's a phone call, an apology, and a lesson in keeping the business running while you respond.",
-    "file": "n.payroll.missed.mp3",
-    "duration": 11.85
-  },
-  {
-    "id": "n.director",
-    "speaker": "narrator",
-    "text": "The Finance Director wants guarantees. Arif can't promise the impossible, but Arif can explain calmly what is being done, and why. That is usually enough.",
-    "file": "n.director.mp3",
-    "duration": 12.8
-  },
-  {
-    "id": "n.filed.good",
-    "speaker": "narrator",
-    "text": "The incident is filed. Right machine, evidence kept, attacker locked out, payroll on time. Not bad for a Friday. Not bad at all. Go home, Arif. You've earned it.",
-    "file": "n.filed.good.mp3",
-    "duration": 17.5
-  },
-  {
-    "id": "n.filed.mixed",
-    "speaker": "narrator",
-    "text": "The incident is filed. A few calls went sideways, and that's alright. Every one of them is something you'll spot faster next time. That, quietly, is the whole point.",
-    "file": "n.filed.mixed.mp3",
-    "duration": 11.81
-  },
-  {
-    "id": "n.riskwalk.intro",
-    "speaker": "narrator",
-    "text": "One last thing before the weekend. Marcus wants a walk around the floor, noting anything unsafe. Though, fair warning, not everything odd is a problem.",
-    "file": "n.riskwalk.intro.mp3",
-    "duration": 12.22
-  },
-  {
-    "id": "n.riskwalk.found",
-    "speaker": "narrator",
-    "text": "Good catch. Noted. One less thing for someone else to find the hard way.",
-    "file": "n.riskwalk.found.mp3",
-    "duration": 5.05
-  },
-  {
-    "id": "n.riskwalk.decoy",
-    "speaker": "narrator",
-    "text": "Ah. That one's actually fine. Not everything unusual is a risk. Knowing the difference is the skill.",
-    "file": "n.riskwalk.decoy.mp3",
-    "duration": 8.06
-  },
-  {
-    "id": "m.voicemail.1",
-    "speaker": "marcus",
-    "text": "Uh, hello? Hello. Hey, Arif, it's Marcus. Welcome to the security desk! I'm, uh, off-site today, so you get the recorded version of me. Which, honestly, is the more organised version. Don't worry. Fridays are usually quiet. Usually.",
-    "file": "m.voicemail.1.mp3",
-    "duration": 19.98
-  },
-  {
-    "id": "m.voicemail.2",
-    "speaker": "marcus",
-    "text": "So, a couple of things. If something looks off, check the asset tag twice before you isolate anything. They all look the same, I know. Save the evidence first, then isolate. And please don't touch the FLOOR-3 uplink. The backup runs over it at 16:44.",
-    "file": "m.voicemail.2.mp3",
-    "duration": 18.74
-  },
-  {
-    "id": "m.voicemail.3",
-    "speaker": "marcus",
-    "text": "If an account gets taken over, remove any sign-in method you don't recognise first, then revoke the sessions. In that order. Oh, and, uh, before you head home, take a walk round the floor and note anything unsafe. Right. You'll be fine. Call me if anything's on fire. Actually on fire.",
-    "file": "m.voicemail.3.mp3",
-    "duration": 22.06
-  },
-  {
-    "id": "a.welcome",
-    "speaker": "amina",
-    "text": "Oh, hi! You must be Rin. Welcome, welcome! Sorry, it's payroll day, so I'm a bit all over the place. Just shout if you need anything, okay?",
-    "file": "a.welcome.mp3",
-    "duration": 8.88
-  },
-  {
-    "id": "a.busy",
-    "speaker": "amina",
-    "text": "Sorry, sorry, can it wait a bit? I have to submit payroll before five. Ten minutes, I promise.",
-    "file": "a.busy.mp3",
-    "duration": 5.82
-  },
-  {
-    "id": "a.offline",
-    "speaker": "amina",
-    "text": "Eh? My computer just went offline! I'm in the middle of payroll. Can someone please tell me what's going on?",
-    "file": "a.offline.mp3",
-    "duration": 5.76
-  },
-  {
-    "id": "a.submitted",
-    "speaker": "amina",
-    "text": "Okay, payroll's submitted. Done! Thank you so much. I can finally breathe.",
-    "file": "a.submitted.mp3",
-    "duration": 5.44
-  },
-  {
-    "id": "p.welcome",
-    "speaker": "priya",
-    "text": "Hi Rin, it's Priya from the IT Helpdesk! Welcome to Merbau. Quick one: if an email ever looks odd, hit the Report button, or call us on extension forty-four hundred. And if you click something by mistake, tell us straight away. Nobody gets in trouble for reporting. Oh, and there's a practice message waiting in your inbox!",
-    "file": "p.welcome.mp3",
-    "duration": 18.95
-  },
-  {
-    "id": "h.call.rin",
-    "speaker": "huimin",
-    "text": "I just got a message from Rin asking me to review a payroll form. Is that real?",
-    "file": "h.call.rin.mp3",
-    "duration": 4.97
-  },
-  {
-    "id": "h.call.amina",
-    "speaker": "huimin",
-    "text": "I just got a message from Amina asking me to review a payroll form. Is that real?",
-    "file": "h.call.amina.mp3",
-    "duration": 4.87
-  },
-  {
-    "id": "d.request",
-    "speaker": "daniel",
-    "text": "Hey, Arif. Quick one. The staff search release is ready, and I need IT sign-off before the five o'clock freeze. Can you approve it? It's tiny, I promise.",
-    "file": "d.request.mp3",
-    "duration": 13.26
-  },
-  {
-    "id": "d.nudge",
-    "speaker": "daniel",
-    "text": "Any word on my release? Not trying to rush you. Okay, I'm trying to rush you a little.",
-    "file": "d.nudge.mp3",
-    "duration": 6.8
-  },
-  {
-    "id": "d.offline",
-    "speaker": "daniel",
-    "text": "Hey, my laptop just dropped off the network. Was that you? I was literally halfway through a build.",
-    "file": "d.offline.mp3",
-    "duration": 7.37
-  },
-  {
-    "id": "lim.pressure",
-    "speaker": "lim",
-    "text": "Whatever you are doing, do not take any Finance PC offline before five o'clock. Payroll cannot slip.",
-    "file": "lim.pressure.mp3",
-    "duration": 6.72
-  },
-  {
-    "id": "po.verify",
-    "speaker": "payroll_office",
-    "text": "No, we haven't sent any schedule update today. Please don't open it. Report it to IT.",
-    "file": "po.verify.mp3",
-    "duration": 5.83
-  },
-  {
-    "id": "s.hotline",
-    "speaker": "scammer",
-    "text": "Yes, totally genuine. Please open the schedule quickly, the deadline is soon.",
-    "file": "s.hotline.mp3",
-    "duration": 4.89
-  }
+ {
+  "id": "n.intro.solo",
+  "speaker": "narrator",
+  "text": "This is Rin. It is Friday afternoon at Merbau University, it is Rin's first day in Payroll, and Rin has one simple goal: reach the weekend without incident. A lovely goal. Let's see how it holds up.",
+  "file": "n.intro.solo.mp3",
+  "duration": 16.05
+ },
+ {
+  "id": "n.intro.coop",
+  "speaker": "narrator",
+  "text": "Two people, one Friday afternoon. Rin, new to Payroll, keeps an eye on the inbox. Arif, the IT trainee, keeps an eye on everything else. Talk to each other. It helps more than you'd think.",
+  "file": "n.intro.coop.mp3",
+  "duration": 16.1
+ },
+ {
+  "id": "n.lure.arrive",
+  "speaker": "narrator",
+  "text": "Sixteen thirty-one. An email arrives: the December payroll schedule, action needed, with a zip file attached. Urgent, on a Friday, just before the cut-off. Nothing unusual about that at all.",
+  "file": "n.lure.arrive.mp3",
+  "duration": 14.83
+ },
+ {
+  "id": "n.lure.sender",
+  "speaker": "narrator",
+  "text": "Rin looks closer at the sender. Merbau payroll... except the last letter L is actually the number one. A small detail. In emails like this, the small detail is usually the whole story.",
+  "file": "n.lure.sender.mp3",
+  "duration": 12.64
+ },
+ {
+  "id": "n.verify.directory",
+  "speaker": "narrator",
+  "text": "Rin looks up the Payroll Office in the staff directory, and calls extension forty-four ten. A number Rin found, not one the email handed over. Very sensible.",
+  "file": "n.verify.directory.mp3",
+  "duration": 13.37
+ },
+ {
+  "id": "n.verify.hotline",
+  "speaker": "narrator",
+  "text": "Rin calls the hotline number printed in the email. And the email, it turns out, speaks very highly of itself. They usually do.",
+  "file": "n.verify.hotline.mp3",
+  "duration": 8.98
+ },
+ {
+  "id": "n.verify.reply",
+  "speaker": "narrator",
+  "text": "Rin replies to the sender to ask if it's genuine. Which is a bit like asking a stranger at the door whether they're really the plumber. They will always say yes.",
+  "file": "n.verify.reply.mp3",
+  "duration": 9.79
+ },
+ {
+  "id": "n.open.blocked",
+  "speaker": "narrator",
+  "text": "Rin opens the zip. Thankfully, the system blocks it before anything runs. That was luck, not a plan... but the next step is the same either way. Tell IT.",
+  "file": "n.open.blocked.mp3",
+  "duration": 12.6
+ },
+ {
+  "id": "n.open.reverify",
+  "speaker": "narrator",
+  "text": "The attachment is open, and only now does Rin start to wonder. That's alright. Check with the Payroll Office through the directory, and tell IT what happened. Wondering late is still far better than never wondering.",
+  "file": "n.open.reverify.mp3",
+  "duration": 15.31
+ },
+ {
+  "id": "n.typed.password",
+  "speaker": "narrator",
+  "text": "Rin typed their password into the page that appeared. It happens to careful people every single day. What matters now is speed. Report it, and change that password from a device you trust.",
+  "file": "n.typed.password.mp3",
+  "duration": 13.03
+ },
+ {
+  "id": "n.closed.reverify",
+  "speaker": "narrator",
+  "text": "Rin closes the email without opening anything, and checks with the Payroll Office the proper way. Patience. Deeply unglamorous. Remarkably effective.",
+  "file": "n.closed.reverify.mp3",
+  "duration": 12.77
+ },
+ {
+  "id": "n.report.afterclick",
+  "speaker": "narrator",
+  "text": "Rin presses Report, and tells IT exactly what was opened. That's the hard part, and Rin did it. An honest, early report turns a bad click into a small problem, instead of a big one.",
+  "file": "n.report.afterclick.mp3",
+  "duration": 13.45
+ },
+ {
+  "id": "n.report.clean",
+  "speaker": "narrator",
+  "text": "Rin reports the email without touching the attachment. Quick, clean, and completely boring. In security, that's the highest compliment there is.",
+  "file": "n.report.clean.mp3",
+  "duration": 12.71
+ },
+ {
+  "id": "n.ignored",
+  "speaker": "narrator",
+  "text": "Rin decides to ignore the email and carry on. Peaceful. But the next person might not ignore it, and IT can only stop what someone reports.",
+  "file": "n.ignored.mp3",
+  "duration": 11.49
+ },
+ {
+  "id": "n.handover.solo",
+  "speaker": "narrator",
+  "text": "Rin's part is done. Now we join Arif, the IT trainee on the security desk, just as the report lands. Arif's quiet Friday is about to become less quiet.",
+  "file": "n.handover.solo.mp3",
+  "duration": 13.47
+ },
+ {
+  "id": "n.handover.coop",
+  "speaker": "narrator",
+  "text": "Rin's report lands on the security desk. Arif, you're up. Rin, stay close. Arif will need to know exactly what you saw.",
+  "file": "n.handover.coop.mp3",
+  "duration": 11.22
+ },
+ {
+  "id": "n.edr.read",
+  "speaker": "narrator",
+  "text": "Arif reads the endpoint alert. One machine, one suspicious process, started from a zip file in Downloads. Before doing anything dramatic, Arif notes which machine it is.",
+  "file": "n.edr.read.mp3",
+  "duration": 16.94
+ },
+ {
+  "id": "n.isolate.right",
+  "speaker": "narrator",
+  "text": "Arif checks the tag twice, and isolates UA-1147, Rin's machine. Correct. Those tags really do look alike.",
+  "file": "n.isolate.right.mp3",
+  "duration": 8.84
+ },
+ {
+  "id": "n.isolate.wrong",
+  "speaker": "narrator",
+  "text": "Arif isolates UA-1417. That's Amina's machine, in the middle of payroll. An easy mix-up; the tags are nearly twins. Bring it back, check again, and isolate the right one.",
+  "file": "n.isolate.wrong.mp3",
+  "duration": 17.89
+ },
+ {
+  "id": "n.isolate.unneeded",
+  "speaker": "narrator",
+  "text": "Arif isolates a machine that was perfectly healthy. Caution is good, but every machine taken offline is somebody's afternoon. Check the evidence first.",
+  "file": "n.isolate.unneeded.mp3",
+  "duration": 12.13
+ },
+ {
+  "id": "n.uplink",
+  "speaker": "narrator",
+  "text": "Arif reaches for the FLOOR-3 uplink. That would cut off the entire floor, and the backup due at 16:44. Isolate the one machine... not the building.",
+  "file": "n.uplink.mp3",
+  "duration": 12.92
+ },
+ {
+  "id": "n.revoke.only",
+  "speaker": "narrator",
+  "text": "Arif revokes the active sessions. A tidy start. But the attacker added their own authenticator, and while it's still there, a revoked session is just an invitation to sign in again.",
+  "file": "n.revoke.only.mp3",
+  "duration": 12.31
+ },
+ {
+  "id": "n.attacker.returns",
+  "speaker": "narrator",
+  "text": "And... they're back. Signed in again, using the authenticator they registered. Remove the method first, then revoke the sessions. The order matters.",
+  "file": "n.attacker.returns.mp3",
+  "duration": 14.6
+ },
+ {
+  "id": "n.method.removed",
+  "speaker": "narrator",
+  "text": "Arif removes the authenticator the attacker added, then revokes the sessions. The door is shut, and their key no longer fits. That's the difference.",
+  "file": "n.method.removed.mp3",
+  "duration": 9.44
+ },
+ {
+  "id": "n.preserve",
+  "speaker": "narrator",
+  "text": "Before isolating, Arif saves the triage evidence. Processes, connections, the alert itself. Future Arif will be very grateful to present Arif.",
+  "file": "n.preserve.mp3",
+  "duration": 10.88
+ },
+ {
+  "id": "n.spare.unverified",
+  "speaker": "narrator",
+  "text": "Arif hands over the spare machine without a health check. It's probably fine. 'Probably' is doing a lot of work in that sentence. Check it first.",
+  "file": "n.spare.unverified.mp3",
+  "duration": 10.5
+ },
+ {
+  "id": "n.payroll.submitted",
+  "speaker": "narrator",
+  "text": "Payroll goes out before the cut-off. Nobody outside this office will ever know how close it was. Which is exactly how it should be.",
+  "file": "n.payroll.submitted.mp3",
+  "duration": 7.79
+ },
+ {
+  "id": "n.payroll.missed",
+  "speaker": "narrator",
+  "text": "Payroll missed the five o'clock cut-off. It's not the end of the world. It's a phone call, an apology, and a lesson in keeping the business running while you respond.",
+  "file": "n.payroll.missed.mp3",
+  "duration": 11.85
+ },
+ {
+  "id": "n.director",
+  "speaker": "narrator",
+  "text": "The Finance Director wants guarantees. Arif can't promise the impossible, but Arif can explain calmly what is being done, and why. That is usually enough.",
+  "file": "n.director.mp3",
+  "duration": 12.8
+ },
+ {
+  "id": "n.filed.good",
+  "speaker": "narrator",
+  "text": "The incident is filed. Right machine, evidence kept, attacker locked out, payroll on time. Not bad for a Friday. Not bad at all. Go home, Arif. You've earned it.",
+  "file": "n.filed.good.mp3",
+  "duration": 17.5
+ },
+ {
+  "id": "n.filed.mixed",
+  "speaker": "narrator",
+  "text": "The incident is filed. A few calls went sideways, and that's alright. Every one of them is something you'll spot faster next time. That, quietly, is the whole point.",
+  "file": "n.filed.mixed.mp3",
+  "duration": 11.81
+ },
+ {
+  "id": "n.riskwalk.intro",
+  "speaker": "narrator",
+  "text": "One last thing before the weekend. Marcus wants a walk around the floor, noting anything unsafe. Though, fair warning, not everything odd is a problem.",
+  "file": "n.riskwalk.intro.mp3",
+  "duration": 12.22
+ },
+ {
+  "id": "n.riskwalk.found",
+  "speaker": "narrator",
+  "text": "Good catch. Noted. One less thing for someone else to find the hard way.",
+  "file": "n.riskwalk.found.mp3",
+  "duration": 5.05
+ },
+ {
+  "id": "n.riskwalk.decoy",
+  "speaker": "narrator",
+  "text": "Ah. That one's actually fine. Not everything unusual is a risk. Knowing the difference is the skill.",
+  "file": "n.riskwalk.decoy.mp3",
+  "duration": 8.06
+ },
+ {
+  "id": "m.voicemail.1",
+  "speaker": "marcus",
+  "text": "Uh, hello? Hello. Hey, Arif, it's Marcus. Welcome to the security desk! I'm, uh, off-site today, so you get the recorded version of me. Which, honestly, is the more organised version. Don't worry. Fridays are usually quiet. Usually.",
+  "file": "m.voicemail.1.mp3",
+  "duration": 19.98
+ },
+ {
+  "id": "m.voicemail.2",
+  "speaker": "marcus",
+  "text": "So, a couple of things. If something looks off, check the asset tag twice before you isolate anything. They all look the same, I know. Save the evidence first, then isolate. And please don't touch the FLOOR-3 uplink. The backup runs over it at 16:44.",
+  "file": "m.voicemail.2.mp3",
+  "duration": 18.74
+ },
+ {
+  "id": "m.voicemail.3",
+  "speaker": "marcus",
+  "text": "If an account gets taken over, remove any sign-in method you don't recognise first, then revoke the sessions. In that order. Oh, and, uh, before you head home, take a walk round the floor and note anything unsafe. Right. You'll be fine. Call me if anything's on fire. Actually on fire.",
+  "file": "m.voicemail.3.mp3",
+  "duration": 22.06
+ },
+ {
+  "id": "a.welcome",
+  "speaker": "amina",
+  "text": "Oh, hi! You must be Rin. Welcome, welcome! Sorry, it's payroll day, so I'm a bit all over the place. Just shout if you need anything, okay?",
+  "file": "a.welcome.mp3",
+  "duration": 8.88
+ },
+ {
+  "id": "a.busy",
+  "speaker": "amina",
+  "text": "Sorry, sorry, can it wait a bit? I have to submit payroll before five. Ten minutes, I promise.",
+  "file": "a.busy.mp3",
+  "duration": 5.82
+ },
+ {
+  "id": "a.offline",
+  "speaker": "amina",
+  "text": "Eh? My computer just went offline! I'm in the middle of payroll. Can someone please tell me what's going on?",
+  "file": "a.offline.mp3",
+  "duration": 5.76
+ },
+ {
+  "id": "a.submitted",
+  "speaker": "amina",
+  "text": "Okay, payroll's submitted. Done! Thank you so much. I can finally breathe.",
+  "file": "a.submitted.mp3",
+  "duration": 5.44
+ },
+ {
+  "id": "p.welcome",
+  "speaker": "priya",
+  "text": "Hi Rin, it's Priya from the IT Helpdesk! Welcome to Merbau. Quick one: if an email ever looks odd, hit the Report button, or call us on extension forty-four hundred. And if you click something by mistake, tell us straight away. Nobody gets in trouble for reporting. Oh, and there's a practice message waiting in your inbox!",
+  "file": "p.welcome.mp3",
+  "duration": 18.95
+ },
+ {
+  "id": "h.call.rin",
+  "speaker": "huimin",
+  "text": "I just got a message from Rin asking me to review a payroll form. Is that real?",
+  "file": "h.call.rin.mp3",
+  "duration": 4.97
+ },
+ {
+  "id": "h.call.amina",
+  "speaker": "huimin",
+  "text": "I just got a message from Amina asking me to review a payroll form. Is that real?",
+  "file": "h.call.amina.mp3",
+  "duration": 4.87
+ },
+ {
+  "id": "d.request",
+  "speaker": "daniel",
+  "text": "Hey, Arif. Quick one. The staff search release is ready, and I need IT sign-off before the five o'clock freeze. Can you approve it? It's tiny, I promise.",
+  "file": "d.request.mp3",
+  "duration": 13.26
+ },
+ {
+  "id": "d.nudge",
+  "speaker": "daniel",
+  "text": "Any word on my release? Not trying to rush you. Okay, I'm trying to rush you a little.",
+  "file": "d.nudge.mp3",
+  "duration": 6.8
+ },
+ {
+  "id": "d.offline",
+  "speaker": "daniel",
+  "text": "Hey, my laptop just dropped off the network. Was that you? I was literally halfway through a build.",
+  "file": "d.offline.mp3",
+  "duration": 7.37
+ },
+ {
+  "id": "lim.pressure",
+  "speaker": "lim",
+  "text": "Whatever you are doing, do not take any Finance PC offline before five o'clock. Payroll cannot slip.",
+  "file": "lim.pressure.mp3",
+  "duration": 6.72
+ },
+ {
+  "id": "po.verify",
+  "speaker": "payroll_office",
+  "text": "No, we haven't sent any schedule update today. Please don't open it. Report it to IT.",
+  "file": "po.verify.mp3",
+  "duration": 5.83
+ },
+ {
+  "id": "s.hotline",
+  "speaker": "scammer",
+  "text": "Yes, totally genuine. Please open the schedule quickly, the deadline is soon.",
+  "file": "s.hotline.mp3",
+  "duration": 4.89
+ },
+ {
+  "id": "m.brief.1",
+  "speaker": "marcus",
+  "text": "Arif, it's Marcus. I'm off site, so you're on call today. Someone in Finance opened a scam email, and payroll closes at five.",
+  "file": "m.brief.1.mp3",
+  "duration": 7.79
+ },
+ {
+  "id": "m.brief.2",
+  "speaker": "marcus",
+  "text": "Talk to people first, save the evidence, then cut off only that one PC. I'll guide you every step. Go.",
+  "file": "m.brief.2.mp3",
+  "duration": 7.23
+ }
 ]

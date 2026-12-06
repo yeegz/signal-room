@@ -378,3 +378,13 @@ html.reduced .marcus { animation: none !important; }
 .pay-due.done { color: #7fd1a8; font-weight: 700; }
 .pay-due.late { color: #ef8f84; font-weight: 700; }
 @media (max-width: 640px) { .chip.shift { min-width: 0; } .chip.shift .clock { font-size: 1.4em; } .pay-row span { display: none; } }
+
+/* objective card: Marcus's name row, then his line across the full card, in the readable body face */
+.objective.ticket { width: min(400px, calc(100vw - 32px)); }
+.tk-marcus { display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "face who" "line line"; column-gap: 10px; row-gap: 8px; align-items: center; }
+.tk-marcus > :first-child { grid-area: face; width: 34px; height: 34px; }
+.tk-marcus > div { display: contents; }
+.tk-marcus b { grid-area: who; margin: 0; font-size: .9em; opacity: .75; }
+.tk-marcus .tk-task { grid-area: line; max-width: none; width: 100%; font-family: var(--font); font-size: 1.08em; font-weight: 600; line-height: 1.45; color: #f1ece2; }
+.tk-marcus .tk-task mark.key { color: #fff; }
+.tk-body > .tk-marcus { grid-column: 1 / -1; }

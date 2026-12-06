@@ -43,3 +43,8 @@ The full voice descriptions and seeds are kept in the generation script (`gen_qw
 `iv/<id>.mp3` holds one file per line returned by `interviewLines()` in `client/src/ui/Interview.tsx`, and `iv/manifest.json` lists them as `{ id, speaker, text, file, duration, hash, take }`. Speakers are arif, rin, amina and daniel. Amina uses the same designed voice and seed as her main-game lines, and Daniel uses the same edge-tts voice. Engines, licences and post-processing match the tables above, with no phone EQ, plus two changes. Arif's quickest takes are slowed slightly with `atempo` (0.84 to 0.95) so he stays calm and unhurried. Daniel's edge-tts pauses between sentences, about 0.9 s, are cut to about 0.4 s so he sounds busy. The spoken text differs from the caption only where a person would say it differently: clock times are read casually, so `16:38` becomes "four thirty-eight", and `merbau-payrol1` is read as "Merbau dash payroll one". `hash` is the SHA-1 of the spoken text plus the voice settings, so only new or changed lines are regenerated. `iv/_preview.html` lets you listen to every interview line.
 
 `_preview/index.html` lets you listen to every line. It also has the engine comparison takes (edge-tts and Qwen) for `n.intro.solo` and `m.voicemail.1`.
+
+
+## Marcus's opening call (`m.brief.1`, `m.brief.2`)
+
+Generated locally with Qwen3-TTS 1.7B VoiceDesign (8-bit MLX), the same designed Marcus voice and seed as his other lines; silence trimmed and loudness-normalised with ffmpeg. No voice was cloned.

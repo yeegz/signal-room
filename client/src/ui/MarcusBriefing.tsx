@@ -8,12 +8,8 @@ import { hasVoice, say, stop } from '../voice';
  * Each line is short enough to read in one breath; a voiced line plays when its file exists.
  */
 const LINES: string[] = [
-  "Arif, it's **Marcus**. I'm off site today, so you're the one **on call**.",
-  'A scam email just landed on the **Finance floor**, and **someone opened it**. Payroll closes at **17:00**.',
-  "Don't guess. **Talk to people first**: who opened it, what they saw, who else got it.",
-  'Then **save the evidence** before you change anything, and cut off **only that one PC**. Never the whole floor.',
-  'Lock the attacker out, clean up, and get them working again. Last, **write it up** in the incident ticket.',
-  "I'll tell you each step as you go. Every move scores, good or bad. Everything here is fictional. Ready?",
+  "Arif, it's **Marcus**. I'm off site, so you're **on call** today. Someone in Finance **opened a scam email**, and payroll closes at **17:00**.",
+  "**Talk to people first**, save the evidence, then cut off **only that one PC**. I'll guide you every step. Go.",
 ];
 
 export function MarcusBriefing({ onDone }: { onDone: () => void }) {

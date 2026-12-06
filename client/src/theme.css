@@ -685,7 +685,7 @@ html.reduced .hud .toast { animation: none; }
 
 /* spoken lines ride above pop-ups (z 10–46); over a pop-up they sit at the top and never take its clicks */
 .dialogue { z-index: 60; }
-.dialogue.over { top: auto; bottom: 12px; pointer-events: none; width: min(680px, 92vw); }
+.dialogue.over { top: auto; bottom: 12px; left: 12px; transform: none; animation-name: sr-rise; pointer-events: none; width: min(440px, 92vw); }
 .dialogue.over .portrait { width: 52px; height: 52px; }
 .dialogue.over .dbox { min-height: 0; padding: 14px 16px 12px; }
 .dialogue.over p { font-size: 1em; }
