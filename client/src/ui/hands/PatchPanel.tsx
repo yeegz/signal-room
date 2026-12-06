@@ -37,6 +37,9 @@ export function PatchPanel({ ports, uplink, onUnplug, disabledReason, defaultUnp
   const [holding, setHolding] = useState(false);
   const [line, setLine] = useState('');
   const outRef = useRef(out); outRef.current = out;
+  // follow the game when it plugs a cable back in or pulls one elsewhere, without rebuilding the 3D view
+  const outKey = [...defaultUnplugged].sort().join(',');
+  useEffect(() => { setOut(new Set(outKey ? outKey.split(',') : [])); setHover(null); }, [outKey]);
 
   const unplug = useCallback((id: string) => {
     if (outRef.current.has(id) || disabledReason) return;

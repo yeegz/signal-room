@@ -22,7 +22,7 @@ const CHECKS: Record<string, { label: string; fact: string }> = {
   'spot.mail': { label: 'Delivered is not the same as opened', fact: '**Delivered only means it arrived.** Opening it is a separate step, and the file running is another.' },
   'identify.who': { label: 'Who opened the scam email', fact: 'The person whose **file vanished after they opened it**. Hear from everyone before you name anyone.' },
   'identify.where': { label: 'Where the problem came from', fact: 'The lookalike **payroll email with the ZIP file**. Stick to what people told you.' },
-  'trace.tag': { label: 'Matching the PC to its ID sticker', fact: 'Tags on one floor **look alike**. Check the digits one by one before you look one up.' },
+  'trace.tag': { label: 'Matching the PC to its asset tag', fact: 'Tags on one floor **look alike**. Check the digits one by one before you look one up.' },
   'pin.chain': { label: 'The two records that show how it started', fact: 'The **mail delivery record** (it arrived) and **the PC\'s security record** (what happened on the PC).' },
   'respond.blocked': { label: 'A blocked file needs no cut-off', fact: 'Nothing ran, so **there is nothing to cut off**. Record it and let the person keep working.' },
   'respond.ran': { label: 'Evidence first, then the smallest cut', fact: '**Save the PC\'s evidence, then cut only its port.** A restart wipes what is in memory.' },

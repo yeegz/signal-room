@@ -192,7 +192,6 @@ export function ClosetPanel() {
           ? { text: step === 'h-cut' ? 'Find the cable whose **tag matches the tower**. Pull only that one. Leave the uplink in.' : step === 'respond' ? `Pull port **${v.subjectInfo.port}** (${caseAsset}) only if the PC's record says the file ran. Leave the uplink in.` : 'Pull only the cable of the PC in the case. Leave the uplink in.' }
           : { text: 'Nothing to unplug right now.', idle: true })} />
         <PatchPanel
-          key={`${JSON.stringify(v.ports)}:${v.segment}`}
           ports={rows.map((a) => ({ id: a.port, label: blind ? '' : name(a.id), tag: a.id }))}
           uplink
           defaultUnplugged={[...assets.filter((a) => v.ports[a.id] === 'isolated').map((a) => a.port), ...(down ? ['UPLINK'] : [])]}

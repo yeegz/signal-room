@@ -44,7 +44,7 @@ export function marcusTip(v: ClientView, walk: boolean, coop: boolean): Tip | un
     respond: ranKnown(v) === undefined ? { key: 'respond-check', text: `First find out: **did the file run?** Read the security record on ${who}'s PC tower.`, why: 'Ran: save evidence, cut off that one PC. Blocked: record it, leave it online.' } : { key: 'respond', text: ranKnown(v) ? `It ran. **Save the evidence first**, then cut off **only ${who}'s PC** at its port. Then lock the attacker out of the account.` : `It was blocked. **Record that and leave ${who}'s PC online.** Then clear the email from every inbox.`, why: ranKnown(v) ? 'Smallest cut that stops it. Never the whole floor.' : 'Match the response to the evidence.' },
     recover: { key: 'recover', text: `Get ${who} working: **check the spare PC is clean**, then move them onto it.`, why: 'Payroll closes at 17:00. Stopping the business has a cost too.' },
     meet: { key: 'meet', text: `**Employee: talk to ${who}. Trainee: read the report** in the Queue. Then tell each other what you found.` },
-    link: { key: 'link', text: '**Employee: read the ID sticker aloud. Trainee: filter Audit by that ID.**' },
+    link: { key: 'link', text: '**Employee: read the asset tag aloud. Trainee: filter Audit by that tag.**' },
   };
   const ran = ranKnown(v);
   const hands: Record<string, Tip> = {

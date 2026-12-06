@@ -164,7 +164,7 @@ function beatsForStep(v: ClientView, step: string | undefined, free: boolean): B
       ],
     });
     if (!has('E-TAG')) out.push({ id: 'trace.tag.go', tag: 'Understand · trace the source', go: true,
-      prompt: `Read the **ID sticker** (asset tag) on ${first}'s PC.`, note: 'You will look that ID up in the audit next.' });
+      prompt: `Read the **asset tag** on ${first}'s PC.`, note: 'You will look that tag up in the audit next.' });
     else out.push({
       id: 'trace.tag', tag: 'Understand · trace the source', source: 'sec.audit', record: 'E-TAG', mark: [s.asset],
       prompt: `This is the sticker on ${first}'s PC. **Which ID do you look up** in the audit?`,
