@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Paper screens: case file, field guide, notebook, pause, "everything you
+   can use". They sit on the paper Sheet (panels.css) and borrow the coach
+   card's pieces: serif heading, 2px rules with a thicker bottom lip, jade
+   for "this one". Motion is entrance-only and settles.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Card widths: reading width, not dashboard width. */
+.sheet.paper:has(.ps-cf) { width: min(820px, calc(100vw - 32px)); }
+.sheet.paper:has(.ps-guide) { width: min(920px, calc(100vw - 32px)); }
+.sheet.paper:has(.ps-rows.two) { width: min(820px, calc(100vw - 32px)); }
+.sheet.paper:has(.ps-foot) .sheet-body { padding-bottom: 18px; }
+.sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) > * { flex: none; }
+
+/* Shared type */
+.sheet.paper .ps-lead { margin: 0; font-family: var(--rec-display, var(--display, 'Newsreader', Georgia, serif)); font-size: clamp(1.18em, 2vw, 1.34em); line-height: 1.36; color: var(--ink-c); text-wrap: pretty; }
+.sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) h3 { margin: 0; font-family: var(--rec-display, var(--display, 'Newsreader', Georgia, serif)); font-size: 1.22em; font-weight: 600; color: var(--ink-c); }
+.sheet.paper .ps-guide h4 { margin: 0; font-size: .92em; font-weight: 800; color: var(--jade-ink); }
+.sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) a { color: var(--jade-ink); font-weight: 700; text-underline-offset: 3px; }
+.sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) .sr-more > p, .sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) .sr-more > div { line-height: 1.45; }
+
+/* Footer: the one primary action, like the coach card's foot. */
+.ps-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px 16px; border-top: 2px solid #ddd2bf; background: #efe7d8; }
+.ps-foot p { margin: 0; color: #4f5b66; font-size: .94em; line-height: 1.4; }
+.ps-foot .btn { flex: none; }
+.sheet.paper .ps-foot .btn.primary { min-height: 46px; padding: 10px 22px; font-weight: 800; }
+
+/* Rows you can press: notebook entries, things you can use. */
+.ps-rows { display: grid; gap: 10px; }
+.ps-rows.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ps-row {
+  display: grid; gap: 2px; width: 100%; text-align: left; font: inherit; color: var(--ink-c); cursor: pointer;
+  padding: 11px 14px; border-radius: 14px; background: var(--paper-hi); border: 2px solid var(--rule); border-bottom-width: 4px;
+  transition: transform .08s, border-color .15s, background .15s;
+}
+.ps-row b { font-size: 1.02em; overflow-wrap: anywhere; }
+.ps-row span { color: var(--ink-c2); font-size: .9em; line-height: 1.35; }
+.ps-row:hover:not(:disabled) { background: #fff; border-color: var(--rule-2); }
+.ps-row:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.ps-row:disabled { cursor: default; background: transparent; border-style: dashed; border-bottom-width: 2px; }
+.ps-row:disabled b { color: var(--ink-c2); }
+.ps-empty { margin: 0; padding: 16px 18px; border-radius: 14px; border: 2px dashed var(--rule-2); color: var(--ink-c2); line-height: 1.5; }
+
+/* ── Case file ─────────────────────────────────────────────────────────── */
+.ps-cf { gap: 16px; }
+.ps-next { display: grid; gap: 8px; padding: 14px 16px 16px; border-radius: 14px; background: var(--paper-hi); border: 2px solid rgba(31, 138, 106, .35); border-bottom-width: 4px; animation: ps-in .36s cubic-bezier(.16, 1, .3, 1) both; }
+.sheet.paper .ps-next h3 { color: var(--jade-ink); font-family: var(--font); font-size: .92em; font-weight: 800; }
+.ps-next p { margin: 0; font-size: 1.04em; line-height: 1.45; }
+.ps-pin { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px; border-top: 2px dashed var(--rule); }
+.ps-pin > div { display: grid; gap: 2px; min-width: 0; }
+.ps-pin span { color: var(--ink-c2); font-size: .92em; line-height: 1.4; }
+.ps-pin .btn { flex: none; }
+.ps-sec { display: grid; gap: 4px; }
+@keyframes ps-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* "How it happened" on paper */
+.sheet.paper .hstory { margin: 6px 0 0; }
+.sheet.paper .hstory::before { background: var(--rule); }
+.sheet.paper .hstory-n { background: var(--paper-hi); border-color: var(--rule-2); color: var(--ink-c2); }
+.sheet.paper .hstory-step.established .hstory-n { background: var(--jade); border-color: var(--jade); }
+.sheet.paper .hstory-step.ruled-out .hstory-n { background: #e9eef1; border-color: #8fa3b0; }
+.sheet.paper .hstory-step.ruled-out .hstory-n::after { background: #5d7f8f; }
+.sheet.paper .hstory-step.next .hstory-n { border-color: #c9a13d; color: #7d600f; background: #fbf2d8; }
+.sheet.paper .hstory-body h4 { color: var(--ink-c); font-size: 1.02em; font-weight: 700; }
+.sheet.paper .hstory-state { color: var(--ink-c2); }
+.sheet.paper .hstory-step.established .hstory-state { color: var(--jade-ink); font-weight: 700; }
+.sheet.paper .hstory-step.next .hstory-state { color: #7d600f; font-weight: 700; }
+.sheet.paper .hstory-proof, .sheet.paper .hstory-later, .sheet.paper .hstory-more { color: var(--ink-c2); }
+.sheet.paper .hstory-look { color: var(--ink-c); }
+.sheet.paper .hstory-step.unknown:not(.next) { opacity: .75; }
+.sheet.paper .hstory-acts { margin: 0; }
+.sheet.paper .hstory-acts li { background: var(--paper-hi); border: 1px solid var(--rule); line-height: 1.4; }
+.sheet.paper .hstory-acts li.dis { background: var(--amber-tint); border-color: #e8c891; }
+.sheet.paper .hstory-acts .t { color: var(--ink-c2); }
+
+/* Pinned records and the case log */
+.ps-pins { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ps-pins li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 12px; background: var(--paper-hi); border: 1px solid var(--rule); }
+.ps-pins .t, .ps-pins .who { color: var(--ink-c2); font-size: .86em; }
+.ps-pins .body { display: grid; gap: 2px; min-width: 0; }
+.ps-pins .body span { color: var(--ink-c2); font-size: .94em; line-height: 1.42; }
+.sheet.paper .ps-cf .linkbtn { color: var(--jade-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sheet.paper .ps-cf .linkbtn.quiet { margin-left: 0; color: var(--ink-c2); }
+.sheet.paper .ps-cf .timeline { gap: 6px; line-height: 1.4; }
+.sheet.paper .ps-cf .timeline .e .s { color: var(--ink-c2); }
+.sheet.paper .ps-cf .timeline .e.dis { color: #7a4508; }
+.sheet.paper .ps-cf .timeline .badge { margin-right: 6px; }
+.sheet.paper .ps-cf .badge { color: var(--ink-c2); border-color: var(--rule-2); background: var(--paper-hi); }
+.sheet.paper .ps-cf .badge.est { color: #7a4508; border-color: #e8c891; background: var(--amber-tint); }
+
+/* ── Field guide ───────────────────────────────────────────────────────── */
+.ps-tabs { flex: none; display: flex; gap: 6px; padding: 8px 26px 10px; border-bottom: 2px solid #ddd2bf; overflow-x: auto; scrollbar-width: none; }
+.ps-tabs::-webkit-scrollbar { display: none; }
+.ps-tabs button { flex: none; border: 2px solid transparent; background: none; font: inherit; font-weight: 800; font-size: .94em; color: #4f5b66; padding: 7px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.ps-tabs button:hover { color: #1d2630; background: rgba(255, 255, 255, .6); }
+.ps-tabs button.on { color: #146b51; border-color: #1f8a6a; background: #dff3ea; }
+.sheet.paper .ps-guide { padding-top: 16px; animation: ps-in .3s cubic-bezier(.16, 1, .3, 1) both; }
+.ps-guide ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; line-height: 1.42; }
+
+/* Handover: a handwritten-feeling note slip (same slip as the coach card's record). */
+.ps-note { margin: 0; position: relative; display: grid; gap: 8px; padding: 18px 20px 16px; border-radius: 4px 4px 12px 12px; background: linear-gradient(180deg, #fffdf8, #fbf6ec); border: 1px solid var(--rule); box-shadow: 0 1px 0 #fff inset, 0 8px 18px rgba(80, 60, 30, .08); }
+.ps-note p { margin: 0; line-height: 1.5; font-size: 1.04em; }
+.ps-note p.in { padding-left: 18px; }
+.ps-note figcaption { margin-top: 6px; padding-top: 10px; border-top: 2px dashed var(--rule); color: var(--ink-c2); font-size: .94em; line-height: 1.45; }
+
+/* Policy: one rule per row. */
+.ps-rules { margin: 0; display: grid; border: 2px solid var(--rule); border-bottom-width: 4px; border-radius: 14px; background: var(--paper-hi); overflow: hidden; }
+.ps-rules > div { display: grid; grid-template-columns: minmax(120px, 24%) 1fr; gap: 14px; padding: 12px 16px; }
+.ps-rules > div + div { border-top: 1px solid var(--rule); }
+.ps-rules dt { font-weight: 800; color: var(--jade-ink); }
+.ps-rules dd { margin: 0; line-height: 1.45; }
+
+/* Threats: pick one, read one. */
+.ps-threats { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+.ps-pick { display: grid; gap: 8px; }
+.ps-pick button { display: grid; gap: 1px; text-align: left; font: inherit; color: var(--ink-c); cursor: pointer; padding: 9px 12px; border-radius: 12px; background: var(--paper-hi); border: 2px solid var(--rule); border-bottom-width: 3px; }
+.ps-pick button span { color: var(--ink-c2); font-size: .84em; }
+.ps-pick button:hover { background: #fff; border-color: var(--rule-2); }
+.ps-pick button.on { border-color: var(--jade); background: var(--jade-tint); }
+.ps-pick button.on b { color: var(--jade-ink); }
+.ps-threat { display: grid; gap: 12px; min-width: 0; animation: ps-in .3s cubic-bezier(.16, 1, .3, 1) both; }
+.sheet.paper .ps-threat > h3 { font-size: 1.5em; }
+.ps-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ps-three section, .ps-roles section { display: grid; gap: 8px; align-content: start; padding: 12px 14px 14px; border-radius: 14px; background: var(--paper-hi); border: 2px solid var(--rule); }
+.ps-three ul, .ps-plain ul { font-size: .95em; }
+.ps-src { line-height: 1.45; font-size: .94em; }
+.ps-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ps-roles h4 { margin-top: 4px; }
+
+/* ── Pause ─────────────────────────────────────────────────────────────── */
+.ps-pause { gap: 12px; }
+.ps-checks { display: grid; gap: 8px; }
+.sheet.paper .ps-checks .check { align-items: center; padding: 10px 12px; font-weight: 700; }
+.sheet.paper .ps-checks .check input { margin-top: 0; }
+.ps-range { display: grid; gap: 6px; padding: 10px 12px 12px; border-radius: 12px; background: var(--paper-hi); border: 2px solid var(--rule); }
+.ps-range span { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+.ps-range b { color: var(--jade-ink); font-variant-numeric: tabular-nums; }
+.ps-range input[type=range] { width: 100%; accent-color: #1f8a6a; }
+.ps-keys dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.ps-keys dl > div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: baseline; }
+.ps-keys dt { color: var(--ink-c2); font-weight: 700; white-space: nowrap; }
+.ps-keys dd { margin: 0; }
+@media (hover: none) { .ps-keys { display: none !important; } }
+
+/* ── Small screens ─────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .ps-threats { grid-template-columns: 1fr; gap: 14px; }
+  .ps-pick { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .ps-pick::-webkit-scrollbar { display: none; }
+  .ps-three, .ps-roles { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .scrim:has(> .sheet.paper .ps-foot), .scrim:has(> .sheet.paper .ps-cf), .scrim:has(> .sheet.paper .ps-guide), .scrim:has(> .sheet.paper .ps-rows) { padding: 12px; }
+  .sheet.paper:has(.ps-cf), .sheet.paper:has(.ps-guide), .sheet.paper:has(.ps-rows), .sheet.paper:has(.ps-rows.two), .sheet.paper:has(.ps-foot) { width: 100%; max-height: calc(100dvh - 24px); }
+  .ps-tabs { padding: 6px 18px 10px; }
+  .ps-rows.two { grid-template-columns: 1fr; }
+  .ps-pin { flex-direction: column; align-items: stretch; }
+  .ps-pins li { grid-template-columns: 50px minmax(0, 1fr); }
+  .ps-pins .who, .ps-pins .linkbtn { grid-column: 2; justify-self: start; }
+  .ps-rules > div { grid-template-columns: 1fr; gap: 2px; }
+  .ps-foot { flex-direction: column-reverse; align-items: stretch; padding: 12px 18px 14px; }
+  .ps-foot .btn { justify-content: center; }
+  .ps-keys dl { grid-template-columns: 1fr; }
+}
+
+html.reduced .ps-next, html.reduced .ps-guide, html.reduced .ps-threat, html.reduced .ps-row { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .ps-next, .ps-guide, .ps-threat, .ps-row { animation: none !important; transition: none !important; } }
+
+/* Folds sit close together: a list of plain summaries, not four separate blocks. */
+.sheet.paper .sheet-body.ps-cf > .sr-more, .sheet.paper .ps-pause > .sr-more, .sheet.paper .ps-threat > .sr-more { margin: 0; padding-top: 2px; }
+.sheet.paper .sheet-body.ps-cf > .sr-more + .sr-more, .sheet.paper .ps-pause > .sr-more + .sr-more { margin-top: -12px; }
+.sheet.paper .ps-threat > .sr-more + .sr-more { margin-top: -8px; }
+.sheet.paper :is(.ps-cf, .ps-guide, .ps-pause, .ps-nb) .sr-more[open] > :not(summary) + :not(summary) { margin-top: 10px; }
+.ps-next h3 + .ps-pin { border-top: 0; padding-top: 0; }
+@media (min-width: 761px) { .ps-threat { position: sticky; top: 0; } }
+.ps-row { align-content: start; }
+@media (max-width: 640px) { .ps-foot .btn { text-align: center; } }
+@media (max-width: 640px) { .ps-pin .btn { text-align: center; } }

@@ -1,0 +1,110 @@
+/* ═══ INTERVIEW: the person in front of you, one exchange at a time, your notes.
+   Built on the coach card language (coach.css: warm paper, chunky lip choices,
+   jade progress). Left: a lit window onto the person + your notes. Right: who,
+   the current exchange, one question set, Leave. Motion is entrance-only. */
+
+.iv-card {
+  width: min(1180px, calc(100vw - 32px));
+  height: min(700px, calc(100vh - 40px));
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 1fr);
+}
+
+/* left: stage + notes */
+.iv-left { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 14px 0 14px 14px; min-height: 0; }
+.iv-stage { position: relative; overflow: hidden; border-radius: 14px; background: #0d1215; min-height: 300px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 10px 24px -14px rgba(0,0,0,.6); }
+.iv-backdrop { position: absolute; inset: -30px; filter: blur(14px) saturate(1.08);
+  background: linear-gradient(180deg, #4a4035 0%, #5a4c3e 40%, #4b3f33 58%, #2a221c 100%); }
+.iv-backdrop i { position: absolute; display: block; }
+.iv-backdrop .w { left: 6%; top: 8%; width: 30%; height: 40%; border-radius: 4px; background: linear-gradient(180deg, #f2e6cf, #cdbb98); opacity: .75; box-shadow: 0 0 60px 20px rgba(255,230,190,.25); }
+.iv-backdrop .s { right: 6%; top: 10%; width: 20%; height: 44%; background: repeating-linear-gradient(180deg, #6b5541 0 22px, #3d3128 22px 27px); opacity: .8; }
+.iv-backdrop .m1 { left: 40%; top: 40%; width: 15%; height: 12%; border-radius: 3px; background: #7fc4d6; opacity: .7; box-shadow: 0 0 40px 12px rgba(127,196,214,.35); }
+.iv-backdrop .m2 { left: 58%; top: 42%; width: 11%; height: 10%; border-radius: 3px; background: #a9d6c9; opacity: .5; box-shadow: 0 0 30px 10px rgba(169,214,201,.25); }
+.iv-backdrop .p { left: 2%; top: 44%; width: 16%; height: 26%; border-radius: 50% 50% 40% 40%; background: #4f6a3c; opacity: .85; }
+.iv-backdrop .l { right: 24%; top: 24%; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(255,205,140,.8), rgba(255,190,120,0) 70%); }
+.iv-backdrop .d { left: -5%; right: -5%; top: 56%; height: 10%; background: linear-gradient(180deg, #a07a54, #7a5a3c); opacity: .9; }
+.iv-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 80% at 62% 36%, transparent 50%, rgba(20,14,10,.42)); }
+.iv-canvas { position: absolute !important; inset: 0; z-index: 1; }
+
+.iv-notes { max-height: 200px; min-height: 96px; overflow-y: auto; padding: 2px 2px 2px 0; scrollbar-width: thin; }
+.iv-notes h3 { margin: 0 0 6px; font-family: var(--rec-display, 'Newsreader', Georgia, serif); font-size: 1.15em; color: var(--ink-c); }
+.iv-notes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.iv-notes li { padding: 8px 12px; border-radius: 12px; background: #fffdf8; border: 2px solid var(--rule); color: var(--ink-c); line-height: 1.4; }
+.iv-notes li.fresh { border-color: var(--jade); background: var(--jade-tint); }
+.iv-tip { display: block; margin-top: 4px; font-size: .86em; color: #11604a; }
+.iv-all > summary { cursor: pointer; list-style: none; color: var(--ink-c2); font-weight: 700; font-size: .88em; padding: 6px 0 4px; }
+.iv-all > summary::before { content: '+ '; }
+.iv-all[open] > summary::before { content: '− '; }
+.iv-new { display: block; font-weight: 800; font-size: .84em; color: var(--jade); }
+.iv-note mark.key { --hl: var(--key); }
+.iv-from { display: block; font-size: .8em; color: var(--ink-c2); }
+.iv-hint { margin: 0; color: var(--ink-c2); font-size: .95em; line-height: 1.45; }
+
+/* right: who, exchange, question set */
+.iv-right { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; min-height: 0; }
+.iv-top { grid-template-columns: auto 1fr; row-gap: 10px; padding: 14px 20px 6px 14px; }
+.iv-name { display: flex; flex-direction: column; line-height: 1.2; }
+.iv-name b { font-family: var(--rec-display, 'Newsreader', Georgia, serif); font-size: 1.35em; font-weight: 600; }
+.iv-name span { color: var(--ink-c2); font-size: .9em; }
+.iv-bar { grid-column: 1 / -1; height: 10px; }
+
+.iv-chat { overflow-y: auto; padding: 10px 22px 6px; display: flex; flex-direction: column; gap: 10px; }
+.iv-chat > :first-child { margin-top: auto; }
+.iv-history > summary { cursor: pointer; list-style: none; color: var(--ink-c2); font-weight: 700; font-size: .88em; padding: 4px 0; }
+.iv-history > summary::before { content: '+ '; }
+.iv-history[open] > summary::before { content: '− '; }
+.iv-history[open] { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; opacity: .82; }
+
+.iv-line { display: flex; align-items: flex-end; gap: 10px; animation: iv-in .34s cubic-bezier(.16, 1, .3, 1) both; }
+.iv-line p { margin: 0; line-height: 1.45; font-size: 1.04em; }
+.iv-face { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #e3d9c6; box-shadow: 0 0 0 2px #fffdf8, 0 3px 8px -3px rgba(0,0,0,.35); }
+.iv-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Arif: right, cool */
+.iv-line.me { justify-content: flex-end; }
+.iv-line.me p { max-width: 82%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #e6f0fa; border: 2px solid #b9d2ea; color: #1d3550; font-weight: 600; }
+.iv-line.me .iv-face { background: #c9dcef; }
+/* them: left, warm paper, their portrait */
+.iv-line.them > div { max-width: 84%; padding: 9px 14px 11px; border-radius: 16px 16px 16px 4px; background: #fffdf8; border: 2px solid var(--rule); border-bottom-width: 4px; }
+.iv-line.them b { display: block; font-size: .84em; color: color-mix(in srgb, var(--acc, #8a7a60) 75%, #1d2630); margin-bottom: 2px; }
+.iv-line.them mark.key { --hl: var(--key); }
+.iv-line.them > div { border-color: color-mix(in srgb, var(--acc, #ddd2bf) 45%, #ddd2bf); }
+.iv-line.them.useful > div { border-color: var(--acc, #e3c27f); }
+.iv-line.them .iv-face { box-shadow: 0 0 0 2px var(--acc, #fffdf8), 0 3px 8px -3px rgba(0,0,0,.35); }
+.iv-wait { color: var(--ink-c2); font-weight: 700; letter-spacing: .1em; }
+
+.iv-release { padding: 4px 22px 8px; display: grid; gap: 8px; }
+.iv-release .coach-tag { margin: 0; }
+.iv-release .coach-choice { font-size: .96em; padding: 10px 14px; }
+
+.iv-ask { padding: 4px 22px 14px; display: grid; gap: 8px; }
+.iv-ask .coach-tag { margin: 4px 0 0; }
+.iv-ask:last-child { padding-bottom: 22px; }
+.iv-choice { padding: 11px 14px; }
+.iv-choice span { display: flex; flex-direction: column; gap: 1px; }
+.iv-choice small { font-size: .78em; font-weight: 700; color: var(--jade); }
+.iv-choice:nth-child(2) small { color: var(--amber-c); }
+.iv-choice.reassure { border-color: var(--jade); background: var(--jade-tint); }
+.iv-choice.reassure kbd { border-color: var(--jade); color: var(--jade); }
+.iv-choice:disabled { opacity: .55; }
+
+.iv-foot { padding: 12px 22px 14px; }
+.iv-skip { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 700; color: var(--ink-c2); cursor: pointer; }
+.iv-skip:hover:not(:disabled) { color: var(--ink-c); text-decoration: underline; }
+.iv-skip:disabled { opacity: .5; cursor: default; }
+
+@keyframes iv-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes iv-drop { from { opacity: 0; transform: translateY(-16px) scale(.97); } }
+
+@media (max-width: 900px) {
+  .iv-card { display: flex; flex-direction: column; height: calc(100vh - 24px); overflow-y: auto; }
+  .iv-left { display: contents; }
+  .iv-stage { order: 0; flex: none; height: 300px; margin: 12px 12px 0; }
+  .iv-right { order: 1; display: flex; flex-direction: column; }
+  .iv-chat { overflow: visible; }
+  .iv-notes { order: 2; max-height: none; min-height: 0; padding: 4px 22px 18px; }
+  /* stacked: nothing shrinks or sticks, so the foot never sits on top of the notes */
+  .iv-card .iv-right, .iv-card .iv-right > *, .iv-card .iv-notes { flex-shrink: 0; }
+  .iv-card .iv-foot { position: static; }
+}
+html.reduced .iv-card, html.reduced .iv-card * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .iv-card, .iv-card * { animation: none !important; } }

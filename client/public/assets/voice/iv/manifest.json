@@ -1,0 +1,578 @@
+[
+  {
+    "id": "iv.rin.a.greet.subject",
+    "speaker": "rin",
+    "text": "Hi… Arif? Is this about that payroll email?",
+    "file": "iv.rin.a.greet.subject.mp3",
+    "duration": 4.07,
+    "hash": "8988a8d3d7e5-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.thank",
+    "speaker": "arif",
+    "text": "Thanks for talking to me, Rin. Nobody's in trouble. What happened with that email?",
+    "file": "iv.rin.q.thank.mp3",
+    "duration": 5.39,
+    "hash": "9cd7d1935f84-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.opened",
+    "speaker": "rin",
+    "text": "I… I opened the zip a few minutes after it came in. I'm so sorry.",
+    "file": "iv.rin.a.opened.mp3",
+    "duration": 4.73,
+    "hash": "7010fd5eeb29-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.grill",
+    "speaker": "arif",
+    "text": "Did you open the scam email?",
+    "file": "iv.rin.q.grill.mp3",
+    "duration": 1.54,
+    "hash": "a1a84753ca4e-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.a.scared",
+    "speaker": "rin",
+    "text": "I… maybe? Am I going to get fired?",
+    "file": "iv.rin.a.scared.mp3",
+    "duration": 4.03,
+    "hash": "f0930689bad3-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.reassure",
+    "speaker": "arif",
+    "text": "You're not in trouble. Telling me is how we fix it fast.",
+    "file": "iv.rin.q.reassure.mp3",
+    "duration": 3.66,
+    "hash": "87c47134d0d2-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.rightafter",
+    "speaker": "arif",
+    "text": "What did you see right after you opened it?",
+    "file": "iv.rin.q.rightafter.mp3",
+    "duration": 2.56,
+    "hash": "bd4aff17e524-p4",
+    "take": 3
+  },
+  {
+    "id": "iv.rin.a.after.blocked",
+    "speaker": "rin",
+    "text": "A message said Merbau security blocked it. Then the file was just gone.",
+    "file": "iv.rin.a.after.blocked.mp3",
+    "duration": 4.53,
+    "hash": "5aba878569fa-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.virus",
+    "speaker": "arif",
+    "text": "So you got a virus?",
+    "file": "iv.rin.q.virus.mp3",
+    "duration": 1.9,
+    "hash": "8e0dce086227-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.dunno",
+    "speaker": "rin",
+    "text": "I don't know! Did I?",
+    "file": "iv.rin.a.dunno.mp3",
+    "duration": 2.41,
+    "hash": "ed1e91b3ee69-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.device",
+    "speaker": "arif",
+    "text": "Have you signed in anywhere else today?",
+    "file": "iv.rin.q.device.mp3",
+    "duration": 2.33,
+    "hash": "f4692dc25114-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.device",
+    "speaker": "rin",
+    "text": "Only my iPhone. At 4:41 I checked the payroll calendar on it.",
+    "file": "iv.rin.a.device.mp3",
+    "duration": 4.62,
+    "hash": "8d1acce2fabe-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.a.greet",
+    "speaker": "amina",
+    "text": "Arif. Payroll closes at five. What is it?",
+    "file": "iv.amina.a.greet.mp3",
+    "duration": 3.36,
+    "hash": "bd5271d766e6-p4",
+    "take": 2
+  },
+  {
+    "id": "iv.amina.q.quick",
+    "speaker": "arif",
+    "text": "I'll be quick. Payroll matters. Two minutes?",
+    "file": "iv.amina.q.quick.mp3",
+    "duration": 4.0,
+    "hash": "b05916c8862a-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.a.go",
+    "speaker": "amina",
+    "text": "Two minutes. Go.",
+    "file": "iv.amina.a.go.mp3",
+    "duration": 1.37,
+    "hash": "4d3b4678ae25-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.stop",
+    "speaker": "arif",
+    "text": "Stop what you're doing. This is a security incident.",
+    "file": "iv.amina.q.stop.mp3",
+    "duration": 2.89,
+    "hash": "fb1ccc074b8c-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.cantstop",
+    "speaker": "amina",
+    "text": "I can't stop! Five hundred people get paid tonight.",
+    "file": "iv.amina.a.cantstop.mp3",
+    "duration": 2.98,
+    "hash": "fc784ba3d98e-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.q.sorry",
+    "speaker": "arif",
+    "text": "Sorry. Keep working, I'll be quick.",
+    "file": "iv.amina.q.sorry.mp3",
+    "duration": 2.17,
+    "hash": "0fe4a42f8a31-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.specific.clean",
+    "speaker": "arif",
+    "text": "The 16:31 payroll schedule email: did you open it?",
+    "file": "iv.amina.q.specific.clean.mp3",
+    "duration": 4.8,
+    "hash": "3e483e2ab206-p4",
+    "take": 2
+  },
+  {
+    "id": "iv.amina.a.clean",
+    "speaker": "amina",
+    "text": "I saw it at half four. The address looked off, so I left it alone. I didn't open anything.",
+    "file": "iv.amina.a.clean.mp3",
+    "duration": 6.51,
+    "hash": "58b1a6384702-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.q.vague",
+    "speaker": "arif",
+    "text": "Anything weird today?",
+    "file": "iv.amina.q.vague.mp3",
+    "duration": 1.29,
+    "hash": "85ceb83101d6-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.vague",
+    "speaker": "amina",
+    "text": "It's payroll Friday. Everything is weird.",
+    "file": "iv.amina.a.vague.mp3",
+    "duration": 2.82,
+    "hash": "3d20012aa760-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.around",
+    "speaker": "arif",
+    "text": "What happened around you just after that?",
+    "file": "iv.amina.q.around.mp3",
+    "duration": 2.35,
+    "hash": "8741151155ca-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.heard.rin",
+    "speaker": "amina",
+    "text": "Around 16:39 Rin said her payroll file vanished after she opened it. Ask her.",
+    "file": "iv.amina.a.heard.rin.mp3",
+    "duration": 4.77,
+    "hash": "6119622a2c21-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.daniel.a.greet",
+    "speaker": "daniel",
+    "text": "Hey Arif. Quick one? I'm mid-build.",
+    "file": "iv.daniel.a.greet.mp3",
+    "duration": 3.05,
+    "hash": "e2d386d0fd5a-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.q.colleague",
+    "speaker": "arif",
+    "text": "Did you get anything odd from a colleague today?",
+    "file": "iv.daniel.q.colleague.mp3",
+    "duration": 2.53,
+    "hash": "c78ef22a9c4e-p4",
+    "take": 3
+  },
+  {
+    "id": "iv.daniel.a.colleague.none",
+    "speaker": "daniel",
+    "text": "Nothing odd. Build bots and code reviews. Nobody's sent me payroll stuff.",
+    "file": "iv.daniel.a.colleague.none.mp3",
+    "duration": 5.22,
+    "hash": "e22faddb702e-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.q.payroll",
+    "speaker": "arif",
+    "text": "Did you get the payroll email?",
+    "file": "iv.daniel.q.payroll.mp3",
+    "duration": 1.91,
+    "hash": "88a361fccff6-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.daniel.a.no",
+    "speaker": "daniel",
+    "text": "No. Not in my inbox. I'm web, not Finance.",
+    "file": "iv.daniel.a.no.mp3",
+    "duration": 4.18,
+    "hash": "4c2d22e06a74-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.q.colleague.then",
+    "speaker": "arif",
+    "text": "Anything odd from a colleague, then? Even from a real address?",
+    "file": "iv.daniel.q.colleague.then.mp3",
+    "duration": 4.18,
+    "hash": "c4c245c8374a-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.q.verify",
+    "speaker": "arif",
+    "text": "If a colleague sends a link you didn't expect, what do you do?",
+    "file": "iv.daniel.q.verify.mp3",
+    "duration": 3.78,
+    "hash": "4ebf1e1a381c-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.daniel.a.verify",
+    "speaker": "daniel",
+    "text": "Ask them another way, not by replying. Check with the sender on a different channel.",
+    "file": "iv.daniel.a.verify.mp3",
+    "duration": 4.76,
+    "hash": "75108936d1e1-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.q.release",
+    "speaker": "arif",
+    "text": "About your release request…",
+    "file": "iv.daniel.q.release.mp3",
+    "duration": 1.58,
+    "hash": "10a8034e0132-p4",
+    "take": 2
+  },
+  {
+    "id": "iv.daniel.a.release",
+    "speaker": "daniel",
+    "text": "Staff search is ready. Freeze starts at five. Can I get sign-off?",
+    "file": "iv.daniel.a.release.mp3",
+    "duration": 4.56,
+    "hash": "61f62606937a-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.a.colleague.wave.rin",
+    "speaker": "daniel",
+    "text": "Actually, yes. Rin sent me a payroll form link at ten to five. From her real address, so it looked fine. I haven't clicked it.",
+    "file": "iv.daniel.a.colleague.wave.rin.mp3",
+    "duration": 8.91,
+    "hash": "a502ee7c5bc7-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.a.verify.wave.rin",
+    "speaker": "daniel",
+    "text": "Ping Rin on chat first, yeah. Check with them another way before I touch it.",
+    "file": "iv.daniel.a.verify.wave.rin.mp3",
+    "duration": 4.6,
+    "hash": "bca43eec0176-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.after.typed",
+    "speaker": "rin",
+    "text": "A window asked me to re-verify my login, so I typed my password. Then the file was gone.",
+    "file": "iv.rin.a.after.typed.mp3",
+    "duration": 6.29,
+    "hash": "9a4252ffb7f9-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.after.closed",
+    "speaker": "rin",
+    "text": "A window asked me to re-verify my login. I closed it without typing. Then the file was gone.",
+    "file": "iv.rin.a.after.closed.mp3",
+    "duration": 5.82,
+    "hash": "4df8380d5c77-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.greet",
+    "speaker": "rin",
+    "text": "Hi! Arif, right? Is this about the email I reported?",
+    "file": "iv.rin.a.greet.mp3",
+    "duration": 4.17,
+    "hash": "ba0ea993ff54-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.thank.reporter",
+    "speaker": "arif",
+    "text": "Thanks for reporting that email, Rin. Can you walk me through it?",
+    "file": "iv.rin.q.thank.reporter.mp3",
+    "duration": 3.55,
+    "hash": "d69829eec408-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.account",
+    "speaker": "rin",
+    "text": "Of course! It came in at 16:31, 'Updated December payroll schedule: action needed', with a zip. It felt rushed, so I reported it and didn't open the zip.",
+    "file": "iv.rin.a.account.mp3",
+    "duration": 10.59,
+    "hash": "b9d3dd8ded18-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.grill.reporter",
+    "speaker": "arif",
+    "text": "Why did you report it? Did you click anything?",
+    "file": "iv.rin.q.grill.reporter.mp3",
+    "duration": 3.06,
+    "hash": "84e9e47e469e-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.a.scared.reporter",
+    "speaker": "rin",
+    "text": "I… no! I didn't click anything. Did I do something wrong?",
+    "file": "iv.rin.a.scared.reporter.mp3",
+    "duration": 4.45,
+    "hash": "acec0fe25ded-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.q.sorry",
+    "speaker": "arif",
+    "text": "No, you did exactly the right thing. Thank you. Take me through it.",
+    "file": "iv.rin.q.sorry.mp3",
+    "duration": 4.48,
+    "hash": "0dbd469a0060-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.what",
+    "speaker": "arif",
+    "text": "What made it feel off to you?",
+    "file": "iv.rin.q.what.mp3",
+    "duration": 1.87,
+    "hash": "32c5fb36e9ec-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.a.why",
+    "speaker": "rin",
+    "text": "Two things. The sender was merbau-payrol1, with a digit one instead of an L. And it shouted 'action needed' on a Friday afternoon.",
+    "file": "iv.rin.a.why.mp3",
+    "duration": 10.36,
+    "hash": "aad7aed315a0-p4",
+    "take": 2
+  },
+  {
+    "id": "iv.rin.q.lead",
+    "speaker": "arif",
+    "text": "It was the attachment, right?",
+    "file": "iv.rin.q.lead.mp3",
+    "duration": 1.68,
+    "hash": "18280cb5a80b-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.a.agree",
+    "speaker": "rin",
+    "text": "Um, yes? I guess the attachment.",
+    "file": "iv.rin.a.agree.mp3",
+    "duration": 3.84,
+    "hash": "80189c276cde-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.ownwords",
+    "speaker": "arif",
+    "text": "In your own words: what made it feel off?",
+    "file": "iv.rin.q.ownwords.mp3",
+    "duration": 2.85,
+    "hash": "467b0fa01eb4-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.rin.q.others",
+    "speaker": "arif",
+    "text": "Did you notice anyone else deal with it?",
+    "file": "iv.rin.q.others.mp3",
+    "duration": 3.25,
+    "hash": "ad7b1fe80144-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.rin.a.heard.amina",
+    "speaker": "rin",
+    "text": "Around 16:39 I heard Amina say her payroll file had disappeared after she opened it. She looked worried.",
+    "file": "iv.rin.a.heard.amina.mp3",
+    "duration": 7.43,
+    "hash": "59eae932d4b3-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.q.specific",
+    "speaker": "arif",
+    "text": "The 16:31 payroll email. Nobody's in trouble: did you open it?",
+    "file": "iv.amina.q.specific.mp3",
+    "duration": 4.79,
+    "hash": "8796b7a30e50-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.opened",
+    "speaker": "amina",
+    "text": "Yes. I opened it around 4:38. I thought it was from our payroll office.",
+    "file": "iv.amina.a.opened.mp3",
+    "duration": 5.36,
+    "hash": "c197def99196-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.accuse",
+    "speaker": "arif",
+    "text": "Did you open the scam email?",
+    "file": "iv.amina.q.accuse.mp3",
+    "duration": 1.54,
+    "hash": "a1a84753ca4e-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.defensive",
+    "speaker": "amina",
+    "text": "I… maybe? Am I in trouble?",
+    "file": "iv.amina.a.defensive.mp3",
+    "duration": 3.09,
+    "hash": "0779d20ac530-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.reassure",
+    "speaker": "arif",
+    "text": "You're not in trouble. Reporting it is how we fix it fast.",
+    "file": "iv.amina.q.reassure.mp3",
+    "duration": 4.6,
+    "hash": "6f92e807b3e6-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.rightafter",
+    "speaker": "arif",
+    "text": "What did you see right after you opened it?",
+    "file": "iv.amina.q.rightafter.mp3",
+    "duration": 2.56,
+    "hash": "bd4aff17e524-p4",
+    "take": 3
+  },
+  {
+    "id": "iv.amina.a.after.A",
+    "speaker": "amina",
+    "text": "A message said it was blocked. Then the file vanished.",
+    "file": "iv.amina.a.after.A.mp3",
+    "duration": 3.28,
+    "hash": "697989a0bb8e-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.q.device",
+    "speaker": "arif",
+    "text": "Have you signed in anywhere else today?",
+    "file": "iv.amina.q.device.mp3",
+    "duration": 2.33,
+    "hash": "f4692dc25114-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.a.device.A",
+    "speaker": "amina",
+    "text": "Just my iPhone. At 4:41 I checked the payroll calendar at the café downstairs.",
+    "file": "iv.amina.a.device.A.mp3",
+    "duration": 4.88,
+    "hash": "6c71b8a15bf9-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.daniel.a.colleague.wave.amina",
+    "speaker": "daniel",
+    "text": "Actually, yes. Amina sent me a payroll form link at ten to five. From her real address, so it looked fine. I haven't clicked it.",
+    "file": "iv.daniel.a.colleague.wave.amina.mp3",
+    "duration": 9.02,
+    "hash": "359d70d67b85-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.daniel.a.verify.wave.amina",
+    "speaker": "daniel",
+    "text": "Ping Amina on chat first, yeah. Check with them another way before I touch it.",
+    "file": "iv.daniel.a.verify.wave.amina.mp3",
+    "duration": 4.66,
+    "hash": "14a2afa2756c-p4",
+    "take": 0
+  },
+  {
+    "id": "iv.amina.a.after.B",
+    "speaker": "amina",
+    "text": "A window asked me to re-verify my Merbau login, so I typed my password. Then the file vanished.",
+    "file": "iv.amina.a.after.B.mp3",
+    "duration": 5.75,
+    "hash": "8126cc1bb63d-p4",
+    "take": 1
+  },
+  {
+    "id": "iv.amina.a.device.B",
+    "speaker": "amina",
+    "text": "Only this PC and my iPhone. At 4:41 I checked the payroll calendar on the phone.",
+    "file": "iv.amina.a.device.B.mp3",
+    "duration": 5.19,
+    "hash": "d57eeda3de30-p4",
+    "take": 1
+  }
+]

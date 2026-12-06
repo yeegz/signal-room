@@ -1,0 +1,53 @@
+/* Live office layer: the endpoint replay player. One-shot motion only. */
+.rp { display: grid; gap: 12px; }
+.rp-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.rp-screen {
+  aspect-ratio: 16 / 10; background: #0a0f13; border: 6px solid #14181c; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #2a363e; overflow: hidden; display: flex;
+  animation: rp-in .32s var(--ease-out) both;
+}
+.rp-still .rp-screen { animation: none; }
+@keyframes rp-in { from { opacity: .25; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.rp-win { flex: 1; background: #eef2f5; color: #1c2a38; display: flex; flex-direction: column; font-size: .72em; line-height: 1.3; }
+.rp-win.dark { background: #18202a; color: #c9d6e2; }
+.rp-win pre { margin: 8px 10px; white-space: pre-wrap; color: #8fd0b0; font-size: 1em; }
+.rp-bar { background: #16222d; color: #e9ecef; padding: 5px 9px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-bar.mono { font-weight: 400; color: #f0b4ad; }
+.rp-row { display: grid; gap: 1px; margin: 5px 6px 0; padding: 5px 7px; background: #fff; border-radius: 3px; }
+.rp-row span { color: #4a5a6a; }
+.rp-row .mono { font-size: .88em; color: #9a3c33; }
+.rp-row.hot { background: #fbe9cf; box-shadow: inset 3px 0 0 var(--amber); }
+.rp-file { display: flex; align-items: center; gap: 8px; margin: 10px; }
+.rp-ext { background: #7b5a1d; color: #fff; font-weight: 700; padding: 5px 5px; border-radius: 3px; font-size: .8em; }
+.rp-dim { margin: 10px; color: #6a7a8a; }
+.rp-toast { margin: auto 8px 8px auto; max-width: 86%; display: grid; gap: 2px; padding: 7px 9px; background: #1c2a38; color: #f1f4f6; border-radius: 4px; box-shadow: inset 3px 0 0 var(--amber); }
+.rp-toast.calm { box-shadow: inset 3px 0 0 var(--teal); }
+.rp-toast span { color: #b9c7d3; }
+.rp-form { margin: auto; display: grid; gap: 5px; width: 76%; background: #fff; padding: 9px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.rp-field { border: 1px solid #c9d3dc; border-radius: 3px; padding: 3px 6px; color: #6a7a8a; font-size: .9em; }
+.rp-field.filled { color: #1c2a38; border-color: var(--amber); }
+.rp-btn { justify-self: start; background: #2f6fa8; color: #fff; padding: 3px 10px; border-radius: 3px; font-weight: 600; }
+
+.rp-cap { display: grid; gap: 4px; align-content: center; }
+.rp-cap b { font-size: 1.12em; line-height: 1.25; }
+.rp-note { line-height: 1.4; color: var(--muted); }
+.rp-time { color: var(--teal-2); }
+
+.rp-ticks { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.rp-ticks li { flex: 1; }
+.rp-tick {
+  width: 100%; display: grid; padding: 8px 0; background: none; border: 0; cursor: pointer; color: var(--muted);
+}
+.rp-tick::before { content: ''; width: 100%; height: 6px; border-radius: 3px; background: var(--line-2); transition: background-color var(--t-mid); }
+.rp-tick.past::before { background: #2d6e68; }
+.rp-tick.on::before { background: var(--teal-2); }
+.rp-tick.on { color: var(--off); }
+.rp-tick:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 2px; }
+.rp-tick .mono { font-size: .74em; }
+.rp-still .rp-tick::before { transition: none; }
+@media (max-width: 560px) { .rp-stage { grid-template-columns: 1fr; } }
+
+/* Hands-on 3D pieces inside panels: one plain prompt line above the model. */
+.sr-hands { display: grid; gap: 8px; margin: 4px 0 12px; }
+.sr-hands-q { margin: 0; font-size: 1.02em; }

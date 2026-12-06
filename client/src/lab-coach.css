@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Risk Lab lessons 4–7: Spot, Understand and Respond on the Lesson 2 paper
+   coach card (coach.css). This file only adds what the lab needs: the
+   screen around the card, two-line answers, the plan strip and the
+   "How it happened" story. Motion is entrance-only and settles.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.lc-screen { display: grid; }
+.lc-wrap { min-height: 100%; display: grid; place-items: center; align-content: center; gap: 10px; padding: 28px 16px 20px; box-sizing: border-box; }
+.lc-card { max-height: calc(100dvh - 72px); min-height: min(600px, calc(100dvh - 72px)); }
+.lc-card .coach-top { grid-template-columns: auto 1fr auto auto; }
+.lc-note { margin: 0; font-size: .82em; color: rgba(231, 222, 205, .55); text-align: center; }
+
+/* Two-line answers: the move in bold, what it does underneath. */
+.lc-choice { display: grid; gap: 2px; min-width: 0; }
+.lc-choice small { font-weight: 400; font-size: .86em; line-height: 1.35; color: var(--ink-c2); }
+
+/* A plain paper slip (no raw log), for a step of the attack. */
+.lc-paper .slip-plain { margin-top: 0; }
+
+/* Small text buttons: "Show more options", "Change my plan", "Undo". */
+.lc-link, .lc-undo {
+  justify-self: start; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink-c2);
+  padding: 8px 4px; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; border-radius: 8px;
+}
+.lc-link:hover, .lc-undo:hover { color: var(--ink-c); }
+.lc-link:focus-visible, .lc-undo:focus-visible { outline: 2px solid #3b7fbf; outline-offset: 2px; }
+
+/* Verdict footer: the buttons sit together on the right. */
+.lc-acts { display: flex; align-items: center; gap: 12px; flex: none; }
+.lc-cost { margin: 4px 0 0 !important; font-weight: 700; color: var(--amber-c); }
+
+/* A verdict with a rule: the reason on top, then the rule beside the buttons (as in Lesson 2). */
+.lc-card .coach-foot:has(.lc-learn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 12px; }
+.lc-card .coach-foot:has(.lc-learn) .coach-verdict { grid-column: 1 / -1; align-items: center; }
+.lc-learn {
+  min-width: 0; display: grid; gap: 4px; padding: 11px 16px 12px; border-radius: 14px;
+  background: #fffdf8; border: 2px solid rgba(31, 138, 106, .35); border-bottom-width: 4px;
+  animation: lc-learn-in .46s .18s cubic-bezier(.2, 1.3, .35, 1) both;
+}
+.lc-learn-k { font-size: .84em; font-weight: 800; color: var(--jade); }
+.lc-learn p { margin: 0; font-size: 1.02em; line-height: 1.42; }
+.lc-learn mark.key { background: linear-gradient(180deg, transparent 55%, var(--key) 55%); color: inherit; font-weight: 700; padding: 0 .08em; }
+@keyframes lc-learn-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* The plan so far: numbered chips, tinted by what the move was. */
+.lc-plan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lc-plan li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px 5px 5px; border-radius: 10px; border: 2px solid var(--rule); background: #fffdf8; font-size: .9em; font-weight: 700;
+  animation: choice-in .32s calc(var(--i) * .03s) cubic-bezier(.16, 1, .3, 1) both; }
+.lc-plan li b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--paper-2); font-size: .85em; }
+.lc-plan li.needed, .lc-review li.needed { border-color: rgba(31, 138, 106, .45); }
+.lc-plan li.needed b, .lc-review li.needed b { background: var(--jade-tint); color: var(--jade); }
+.lc-plan li.extra, .lc-review li.extra { border-color: rgba(184, 107, 18, .5); }
+.lc-plan li.extra b, .lc-review li.extra b { background: var(--amber-tint); color: var(--amber-c); }
+
+/* The plan, reviewed. */
+.lc-review { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lc-review li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--rule); background: #fffdf8; font-weight: 700;
+  animation: choice-in .36s calc(.06s + var(--i) * .05s) cubic-bezier(.16, 1, .3, 1) both; }
+.lc-review li b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--paper-2); }
+.lc-review li em { font-style: normal; font-size: .86em; color: var(--ink-c2); }
+.lc-review li.needed em { color: var(--jade); }
+.lc-review li.extra em { color: var(--amber-c); }
+
+/* "How it happened": a short vertical story, one step per Continue. */
+.lc-story { list-style: none; margin: 0; padding: 0; position: relative; display: grid; }
+.lc-step { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 6px 0 12px; position: relative; animation: lc-step-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+.lc-step:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 38px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--rule); }
+.lc-node { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .9em; color: #fff; background: #b4483a; box-shadow: 0 2px 0 #8a3328; }
+.lc-step.stopped .lc-node { background: var(--jade); box-shadow: 0 2px 0 #156049; }
+.lc-step h4 { margin: 4px 0 2px; font-size: 1.06em; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.lc-state { font-size: .84em; font-weight: 700; color: #a2412f; }
+.lc-step.stopped .lc-state { color: var(--jade); }
+.lc-step p { margin: 2px 0 0; line-height: 1.45; }
+.lc-from { padding: 8px 12px; margin: 6px 0 4px !important; border-radius: 10px; background: #fbf0d6; border: 1px solid #e8cf94; }
+.lc-from b { color: #8a5a0c; }
+.lc-step.entry .lc-node { box-shadow: 0 2px 0 #8a3328, 0 0 0 4px var(--key); }
+@keyframes lc-step-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 640px) {
+  .lc-wrap { padding: 12px 10px 14px; place-items: stretch; }
+  .lc-card { width: 100%; max-height: calc(100dvh - 52px); min-height: calc(100dvh - 52px); border-radius: 16px; }
+  .lc-card .coach-step { display: block; font-size: .8em; }
+  .lc-card .coach-top { grid-template-columns: auto 1fr auto auto; gap: 10px; padding: 12px 14px 4px; }
+  /* Many short segments would read as dots on a phone: join them into one bar. */
+  .lc-card .coach-bar { gap: 0; height: 10px; }
+  .lc-card .coach-bar i { border-radius: 0; }
+  .lc-card .coach-bar i:first-child { border-radius: 99px 0 0 99px; }
+  .lc-card .coach-bar i:last-child { border-radius: 0 99px 99px 0; }
+  .lc-card .coach-bar i::after { display: none; }
+  .lc-acts { justify-content: space-between; }
+  .lc-card .coach-foot:has(.lc-learn) { grid-template-columns: 1fr; }
+  .lc-acts .coach-btn { flex: 1; }
+  .lc-review li { grid-template-columns: 28px 1fr; }
+  .lc-review li em { grid-column: 2; }
+}
+
+html.reduced .lc-screen *, html.reduced .lc-screen *::before, html.reduced .lc-screen *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .lc-screen *, .lc-screen *::before, .lc-screen *::after { animation: none !important; transition: none !important; } }
+
+/* The "learned" slip (learned.tsx) drops in over the footer, never over the question or the reason. */
+body.lc-body .learned { bottom: 14px; }
+/* Routine lines in the batch slip: a little air between entries. */
+.lc-batch span { display: block; padding: 2px 0; }
+/* Results on a phone: the lab page's side padding plus the results card's own margin overflowed 390px. */
+@media (max-width: 640px) { .title.lab:not(.lab-brief-screen):not(.lc-screen) > .title-inner { padding-left: 16px; padding-right: 16px; } }
+
+/* ═══ Marcus in the lab (MarcusCard in ui/MarcusGuide.tsx; the card's look is in hud.css) ═══
+   Brief, build and results are pages that scroll: he sits in the page, above the content, so he can
+   never cover it. On the question card he stands in the empty margin beside it; with no margin
+   (narrow windows, phones) he is a folded "What now?" pill in a strip kept clear above the card. */
+.marcus.marcus-bar { position: static; width: auto; max-width: 760px; box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .6); }
+.marcus-bar .marcus-b { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+.marcus-bar .marcus-b > * { grid-column: 1; }
+.marcus-bar .marcus-b > .marcus-ok { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+.marcus-fold.marcus-bar { position: static; align-self: flex-start; }
+.lb-wrap .marcus.marcus-bar { max-width: none; }
+.title-inner.lb-wrap:has(> .marcus-lab) { padding-top: 18px; }
+
+.marcus.marcus-gutter { left: 14px; bottom: 28px; width: min(250px, calc((100vw - 760px) / 2 - 28px)); grid-template-columns: 1fr; }
+.marcus-fold.marcus-gutter { left: 14px; bottom: 28px; }
+.marcus.marcus-gutter.tight, .marcus-fold.marcus-gutter.tight { left: 10px; top: 8px; bottom: auto; }
+.marcus.marcus-gutter.tight { width: min(360px, calc(100vw - 20px)); grid-template-columns: 46px 1fr; }
+.marcus-gutter.tight .marcus-face { width: 46px; height: 46px; }
+.marcus-fold.marcus-gutter.tight .marcus-face { width: 34px; height: 34px; }
+body:has(.marcus-gutter.tight) .lc-wrap { padding-top: 64px; }
+body:has(.marcus-gutter.tight) .lc-card { max-height: calc(100dvh - 110px); min-height: min(600px, calc(100dvh - 110px)); }
+
+@media (max-width: 640px) {
+  .marcus-bar .marcus-b > .marcus-ok { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 4px; }
+  body:has(.marcus-gutter.tight) .lc-card { max-height: calc(100dvh - 108px); min-height: calc(100dvh - 108px); }
+}
+html.reduced .marcus-lab { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .marcus-lab { animation: none !important; } }

@@ -1,0 +1,40 @@
+/* World affordance label: one small plate above the hovered object.
+   Entrance only (120 ms) and it settles; switched off under html.reduced and prefers-reduced-motion. */
+.w-tag {
+  --paper: #f7f2e8; --ink-c: #1d2630; --ink-c2: #4f5b66; --jade: #1f8a6a; --amber-c: #b86b12;
+  /* sits just below-right of the cursor; flips near the right / bottom edges */
+  transform: translate(16px, 14px);
+  display: inline-block; white-space: nowrap; pointer-events: none; user-select: none;
+  font-family: var(--font); font-size: 14px; line-height: 1.25; font-weight: 600; color: var(--ink-c);
+  background: var(--paper); border: 1px solid rgba(29, 38, 48, .14); border-radius: 10px;
+  padding: 6px 11px 7px; box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 8px 22px rgba(8, 14, 20, .32);
+  animation: w-tag-in .14s cubic-bezier(.2, .8, .2, 1) both;
+}
+.w-tag.flip-x { transform: translate(calc(-100% - 14px), 14px); }
+.w-tag.flip-y { transform: translate(16px, calc(-100% - 10px)); }
+.w-tag.flip-x.flip-y { transform: translate(calc(-100% - 14px), calc(-100% - 10px)); }
+.w-tag .w-verb { color: var(--jade); font-weight: 700; }
+.w-tag .w-sep { color: rgba(29, 38, 48, .35); }
+.w-tag.next { border-color: rgba(184, 107, 18, .45); }
+.w-tag.next .w-verb { color: var(--amber-c); }
+.w-tag.off { color: var(--ink-c2); }
+.w-tag.off .w-verb { color: #7b8691; }
+.w-tag .w-why { display: block; white-space: normal; width: max-content; max-width: 260px; margin-top: 3px; font-weight: 400; font-size: .9em; color: var(--amber-c); }
+@keyframes w-tag-in { from { opacity: 0; margin-top: 4px; } to { opacity: 1; margin-top: 0; } }
+html.reduced .w-tag { animation: none; }
+@media (prefers-reduced-motion: reduce) { .w-tag { animation: none; } }
+
+/* Click / tap feedback: one jade ring that grows and fades where you pressed (removed on animationend). */
+.w-ring {
+  position: fixed; z-index: 40; pointer-events: none; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; border: 2px solid rgba(31, 138, 106, .9); box-shadow: 0 0 0 1px rgba(247, 242, 232, .55);
+  animation: w-ring .48s cubic-bezier(.2, .8, .2, 1) both;
+}
+.w-ring.off { border-color: rgba(184, 107, 18, .85); }
+@keyframes w-ring { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+html.reduced .w-ring { display: none; }
+@media (prefers-reduced-motion: reduce) { .w-ring { display: none; } }
+
+/* The world label replaces the cursor-following prompt (one label at a time).
+   With pointer lock the centred HUD prompt still shows and the world label hides. */
+.hud .prompt.at-cursor { display: none; }

@@ -1,0 +1,9 @@
+{
+  "name": "Signal Room: a security week at Merbau University",
+  "short_name": "Signal Room",
+  "description": "Spot, understand and respond to a security risk, one hands-on lesson at a time.",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "theme_color": "#0f1720",
+  "background_color": "#0f1720",
+  "display": "standalone"
+}

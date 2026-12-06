@@ -1,0 +1,32 @@
+/* The learned slip: drops in with a little bounce, holds, then flies to the notes. */
+.learned {
+  position: fixed; left: 50%; top: 10px; z-index: 60; transform: translateX(-50%); /* top edge: never over what you are handling */
+  width: min(440px, calc(100vw - 32px)); padding: 12px 16px 14px; border-radius: 14px;
+  background: #fbf6ea; color: #1d2530; pointer-events: none;
+  box-shadow: 0 0 0 2px #f2c46d, 0 3px 0 #d9a94c, 0 26px 60px -18px rgba(0,0,0,.7);
+  animation: learned-in .55s cubic-bezier(.34,1.56,.64,1) both;
+}
+.learned::after { /* a quick light sweep across the paper, once */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: 130% 0;
+  animation: learned-sweep .9s .25s ease-out both;
+}
+.learned-lbl { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .86em; color: #1f8a6a; }
+.learned-pin { width: 18px; height: 18px; border-radius: 50%; background: #1f8a6a; position: relative; flex: none; animation: learned-pop .4s .12s cubic-bezier(.34,1.56,.64,1) both; }
+.learned-pin::after { content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+.learned p { margin: 6px 0 0; font-size: 1.04em; line-height: 1.45; }
+.learned mark.key { --hl: #f2c46d; }
+.learned.side { left: 16px; top: 16px; transform: none; width: min(280px, calc(50vw - 342px)); animation-name: learned-in-side; }
+@keyframes learned-in-side { from { opacity: 0; transform: translateY(-24px) scale(.9) rotate(1.5deg); } }
+@keyframes learned-in { from { opacity: 0; transform: translate(-50%, -24px) scale(.9) rotate(1.5deg); } }
+@keyframes learned-pop { from { transform: scale(0); } }
+@keyframes learned-sweep { to { background-position: -30% 0; } }
+/* the target (Case file button / notes list) bumps once */
+.learn-bump { animation: learn-bump .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes learn-bump { 30% { transform: scale(1.12); box-shadow: 0 0 0 3px #f2c46d; } }
+html.reduced .learned, html.reduced .learned::after, html.reduced .learned-pin, html.reduced .learn-bump { animation: none; }
+@media (prefers-reduced-motion: reduce) { .learned, .learned::after, .learned-pin, .learn-bump { animation: none; } }
+/* The notes column glows instead of scaling, so it never clips its neighbours. */
+.iv-notes.learn-bump { animation: learn-glow .6s ease-out; }
+@keyframes learn-glow { 30% { box-shadow: 0 0 0 3px #f2c46d; } }

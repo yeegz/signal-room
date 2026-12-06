@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.playwright-mcp/
+.vite/
+# Internal working notes for the build agents (local paths, session notes). Not part of the project.
+docs/FABLE-BRIEF.md
+docs/OPUS-HANDOFF.md
+docs/REQUESTS-CHECKLIST.md
+docs/deck-shots/
+# Pitch prep and judge research stay private.
+docs/PITCH.md
+docs/research/hackathon-strategy.md
+docs/research/gameplay-research.md
+docs/*.pptx

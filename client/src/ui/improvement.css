@@ -1,0 +1,32 @@
+/* Progress strip on results screens. Entrance-only motion that settles. */
+.imp {
+  display: flex; gap: 18px; align-items: center; justify-content: space-between;
+  padding: 14px 16px; margin: 14px 0; border-radius: 12px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  background: linear-gradient(180deg, rgba(255,244,230,.05), rgba(255,244,230,.02));
+  animation: imp-in .5s cubic-bezier(.16,1,.3,1) both;
+}
+.imp.up { border-color: rgba(111,199,158,.45); background: linear-gradient(180deg, rgba(111,199,158,.12), rgba(111,199,158,.03)); }
+.imp.down { border-color: rgba(224,162,58,.45); background: linear-gradient(180deg, rgba(224,162,58,.10), rgba(224,162,58,.03)); }
+.imp-main { min-width: 0; display: grid; gap: 4px; }
+.imp-try { font-size: .82em; font-weight: 700; color: var(--muted); }
+.imp-head { margin: 0; font-size: 1.06em; }
+.imp.up .imp-head b { color: var(--good); }
+.imp.down .imp-head b { color: var(--amber); }
+.imp-sub { margin: 0; color: var(--muted); font-size: .92em; }
+.imp-sub b { color: var(--off); }
+.imp-parts { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.imp-parts li { display: inline-flex; gap: 8px; align-items: baseline; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.05); font-size: .86em; }
+.imp-parts li span { color: var(--muted); }
+.imp-parts li.up b { color: var(--good); }
+.imp-parts li.down b { color: var(--amber); }
+.imp-chart { width: 160px; height: 40px; flex: none; overflow: visible; }
+.imp-goal { stroke: rgba(255,255,255,.14); stroke-dasharray: 3 3; }
+.imp-line { fill: none; stroke: var(--good); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: imp-draw .9s .2s cubic-bezier(.16,1,.3,1) both; }
+.imp-chart circle { fill: var(--ink-2, #16222d); stroke: var(--good); stroke-width: 1.5; }
+.imp-chart circle.now { fill: var(--good); }
+@keyframes imp-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes imp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+html.reduced .imp, html.reduced .imp-line { animation: none; }
+@media (prefers-reduced-motion: reduce) { .imp, .imp-line { animation: none; } }
+@media (max-width: 640px) { .imp { flex-direction: column; align-items: stretch; } .imp-chart { width: 100%; } }

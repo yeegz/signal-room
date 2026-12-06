@@ -1,0 +1,45 @@
+/* Moments: an interruption (call, alert, someone at your desk, a mistake to recover from).
+   The coach paper card with a coloured edge by kind. Above panels (portalled to body). */
+.moment-scrim { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 16px; background: radial-gradient(120% 90% at 50% 40%, rgba(8,14,20,.3), rgba(8,14,20,.7)); backdrop-filter: blur(2px); animation: moment-fade .3s ease-out both; }
+@keyframes moment-fade { from { opacity: 0; } }
+.coachcard.moment { width: min(680px, calc(100vw - 24px)); border-top: 6px solid var(--jade); }
+.coachcard.moment.phone { border-top-color: #3e9bb0; }
+.coachcard.moment.alert { border-top-color: var(--amber-c); }
+.coachcard.moment.person { border-top-color: #c9a978; }
+.coachcard.moment.self { border-top-color: #e06a4e; }
+.moment-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 24px 0; }
+.moment-kind { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: .92em; color: var(--ink-c); }
+.moment-kind svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.moment.phone .moment-kind { color: #2b7487; } .moment.alert .moment-kind { color: var(--amber-c); } .moment.self .moment-kind { color: #b8472f; } .moment.person .moment-kind { color: #8a6a3a; }
+.moment.phone .moment-kind svg { animation: moment-ring .9s .2s ease-in-out 2; }
+@keyframes moment-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+.moment-from { color: var(--ink-c2); font-weight: 600; font-size: .92em; }
+.moment-step { margin-left: auto; font-size: .86em; font-weight: 700; color: var(--ink-c2); }
+.moment-body { margin: 0; font-size: 1.08em; line-height: 1.5; }
+.moment-ask { margin-top: 4px; }
+.moment-acts { display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.moment-go { font: inherit; font-weight: 800; color: var(--ink-c); background: #fffdf8; border: 2px solid var(--rule); border-bottom-width: 4px; border-radius: 13px; padding: 10px 14px; cursor: pointer; }
+.moment-go:hover { border-color: var(--jade); color: var(--jade); }
+.coach-foot.has-rule .moment-acts { grid-column: 2; }
+@media (max-width: 640px) { .coach-foot.has-rule .moment-acts { grid-column: 1; } .moment-acts { justify-content: stretch; } .moment-acts > * { flex: 1; justify-content: center; } }
+html.reduced .moment-scrim, html.reduced .moment * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .moment-scrim, .moment * { animation: none !important; } }
+/* Pull the cable: the back of your PC. */
+.unplug { display: grid; gap: 8px; justify-items: center; width: 100%; padding: 14px; border-radius: 16px; border: 2px solid var(--rule); border-bottom-width: 4px; background: #1b2530; cursor: pointer; font: inherit; }
+.unplug:disabled { cursor: default; }
+.unplug svg { width: min(420px, 100%); height: auto; }
+.u-case { fill: #2a3540; stroke: #4a5866; stroke-width: 2; }
+.u-power { fill: #5fd39a; filter: drop-shadow(0 0 4px #5fd39a); }
+.u-lab { fill: #9fb0bf; font-size: 11px; font-family: var(--mono); }
+.u-port { fill: #10171d; stroke: #4a5866; }
+.u-jack { fill: #0c1115; stroke: #6c7b88; stroke-width: 2; }
+.u-plugbody { fill: #e8a93a; stroke: #8a5f14; stroke-width: 1.5; }
+.u-cable { fill: none; stroke: #e8a93a; stroke-width: 7; stroke-linecap: round; }
+.u-plug { transition: transform .5s cubic-bezier(.2, 1.3, .35, 1); transform-origin: 136px 93px; }
+.unplug:not(.out):hover .u-plug { transform: translate(6px, 4px); }
+.unplug.out .u-plug { transform: translate(70px, 46px) rotate(18deg); }
+.unplug:not(.out) .u-plugbody { animation: plug-hint 1.4s .6s ease-in-out 2; }
+@keyframes plug-hint { 50% { fill: #ffd27a; } }
+.unplug-hint { color: #d5dee6; font-weight: 700; font-size: .95em; text-align: center; }
+html.reduced .u-plug, html.reduced .u-plugbody { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .u-plug, .u-plugbody { transition: none !important; animation: none !important; } }
