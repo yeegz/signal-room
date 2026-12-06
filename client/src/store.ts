@@ -99,9 +99,11 @@ interface Store {
 }
 
 const SETTINGS_KEY = 'signal-room:settings';
+/** A phone or small tablet: touch-first and a small screen. Starts on Low and draws at a lower resolution. */
+export const IS_PHONE = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
 const loadSettings = (): Settings => {
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const base: Settings = { reducedMotion: reduced, captions: true, clean: false, quality: 'high', sensitivity: 1, textScale: 1 };
+  const base: Settings = { reducedMotion: reduced, captions: true, clean: false, quality: IS_PHONE ? 'low' : 'high', sensitivity: 1, textScale: 1 };
   try { return { ...base, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch { return base; }
 };
 

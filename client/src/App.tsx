@@ -1,9 +1,9 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { PerformanceMonitor } from '@react-three/drei';
+import { PerformanceMonitor, useProgress } from '@react-three/drei';
 import { STORIES } from '@shared/scenario/stories';
 import { RISK_WALK_INTRO } from '@shared/scenario/riskWalk';
-import { useGame } from './store';
+import { useGame, IS_PHONE } from './store';
 import { Title, Lobby, StoryCards } from './ui/Title';
 import { HUD } from './ui/HUD';
 import { Debrief } from './ui/Debrief';
@@ -118,6 +118,24 @@ function SceneReady({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+/** Shows real progress while the office downloads, and a way out if it stalls. */
+function OfficeLoading() {
+  const { progress, active } = useProgress();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const id = window.setTimeout(() => setSlow(true), 25000); return () => window.clearTimeout(id); }, []);
+  const pct = Math.round(progress);
+  return (
+    <div className="office-loading" role="status">
+      <div>
+        <p>{active || pct < 100 ? 'Loading the office' : 'Setting up the office'}</p>
+        <div className="ol-bar" aria-hidden><i style={{ width: `${Math.max(4, pct)}%` }} /></div>
+        <small>{pct}%</small>
+        {slow && <small className="ol-slow">Slow connection? It keeps loading in the background. <button className="btn" onClick={() => location.reload()}>Reload</button></small>}
+      </div>
+    </div>
+  );
+}
+
 function World() {
   const quality = useGame((s) => s.settings.quality);
   const [ready, setReady] = useState(false);
@@ -126,11 +144,11 @@ function World() {
   if (lost) return <div className="office-loading" role="alert"><p>The 3D office stopped drawing. <button className="btn" onClick={() => location.reload()}>Reload</button></p></div>;
   return (
     <>
-    {!ready && <div className="office-loading" role="status"><p>Loading the office…</p></div>}
+    {!ready && <OfficeLoading />}
     <div className="canvas-wrap">
       <Canvas
         shadows={quality === 'high'}
-        dpr={quality === 'high' ? [1, 1.75] : [1, 1.25]}
+        dpr={IS_PHONE ? [1, 1.25] : quality === 'high' ? [1, 1.75] : [1, 1.25]}
         camera={{ fov: 68, near: 0.05, far: 60, position: [-1.3, 1.62, 1.55] }}
         gl={{ antialias: false, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true); }, { once: true })}

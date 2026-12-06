@@ -2,7 +2,7 @@
 
 **Hands-on security training for new staff and IT trainees.** It runs as a short training week: seven lessons over four days, all in one fictional office. Each lesson teaches one skill one step at a time, checks your thinking with clear right/wrong feedback, and ends with points out of 100 so you can see yourself improve from try to try.
 
-**Play it:** https://yousofselim.com/signal-room/ (desktop Chrome or Edge; Lesson 1 takes about 8 minutes)
+**Play it:** https://yousofselim.com/signal-room/ (desktop or phone; Lesson 1 takes about 8 minutes)
 **Walkthrough video:** [docs/video/signal-room-lesson1.mp4](docs/video/signal-room-lesson1.mp4)
 **Pitch deck:** [docs/Signal-Room-pitch.pptx](docs/Signal-Room-pitch.pptx)
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Clone, Environment, useGLTF, useTexture } from '@react-three/drei';
+import { Clone, Environment, useEnvironment, useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ClientView } from '@shared/types';
 import { CLOSET, DESKS, DESK_PARTS, ROOM, SECDESK, SWITCH_POS, deskWorld, type V3 } from './layout';
@@ -674,7 +674,7 @@ export function Office() {
   const live = useMemo(() => liveOf(view), [view]);
   return (
     <group>
-      <Environment files={`${import.meta.env.BASE_URL}assets/hdri/office_small_empty_room_3_1k.hdr`} environmentIntensity={0.35} />
+      <Environment files={HDRI} environmentIntensity={0.35} />
       <hemisphereLight args={['#dfe8f2', '#3a3128', 0.55]} />
       <ambientLight intensity={0.12} />
       {/* low west sun through the windows */}
@@ -702,3 +702,10 @@ export function Office() {
 
 for (const n of ['desk', 'chair-desk', 'computer-keyboard', 'computer-mouse', 'books', 'lamp-square-table', 'lamp-round-table', 'laptop', 'bookcase-closed-doors', 'potted-plant', 'plant-small2', 'kitchen-cabinet', 'kitchen-coffee-machine', 'kitchen-fridge-small', 'trashcan', 'coat-rack-standing', 'bookcase-open-low', 'cardboard-box-closed', 'rug-rectangle']) useGLTF.preload(M(n));
 export { SWITCH_POS };
+
+// Start the room's textures and light map downloading as soon as the app loads, so the office is
+// usually ready by the time the player has read the title screen.
+const T = (n: string) => `${import.meta.env.BASE_URL}assets/textures/${n}.jpg`;
+const HDRI = `${import.meta.env.BASE_URL}assets/hdri/office_small_empty_room_3_1k.hdr`;
+useTexture.preload(['laminate_floor_02_diff_1k', 'laminate_floor_02_nor_gl_1k', 'laminate_floor_02_rough_1k', 'plastered_wall_04_diff_1k', 'plastered_wall_04_nor_gl_1k', 'plastered_wall_04_rough_1k', 'ceiling_interior_diff_1k', 'ceiling_interior_nor_gl_1k'].map(T));
+useEnvironment.preload({ files: HDRI });

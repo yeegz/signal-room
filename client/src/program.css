@@ -419,3 +419,11 @@ html.reduced .jr-ping { animation: none; }
 .storycard.mb-card { width: min(620px, calc(100vw - 32px)); }
 .story .storycard .mb-line { max-width: none; font-size: clamp(1.35em, 2.6vw, 1.6em); line-height: 1.4; }
 .mb-stage { padding: 22px 28px 26px; gap: 16px; }
+
+/* Phones: no keyboard hints, and the journal prompt sits up top, clear of answer buttons and the bottom strip. */
+@media (pointer: coarse) and (max-width: 820px) {
+  .clickhint { display: none; }
+  .objective.ticket { margin-top: 150px; }
+  .jr-ping { top: 172px; bottom: auto; left: 12px; right: 12px; max-width: none; }
+  :is(button, .btn) kbd { display: none; }
+}

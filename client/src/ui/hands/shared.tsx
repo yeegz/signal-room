@@ -1,6 +1,7 @@
 import '../../hands.css';
 import { Canvas } from '@react-three/fiber';
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { IS_PHONE } from '../../store';
 
 /** Sound hooks every hands-on component may emit. Map them to `sfx()` in the panel. */
 export type HandSound = 'grab' | 'strain' | 'unplug' | 'snap' | 'turn' | 'found' | 'drop' | 'stamp' | 'seal' | 'tick';
@@ -60,7 +61,7 @@ export function HandStage({ children, camera, label, className = '' }: {
   return (
     <div ref={box} className={`hs-stage ${className}`} role="img" aria-label={label}>
       {seen && (
-        <Canvas frameloop="demand" dpr={[1, 2]} camera={{ ...camera, near: 0.05, far: 20 }} gl={{ antialias: true, alpha: true }} shadows={false}>
+        <Canvas frameloop="demand" dpr={IS_PHONE ? [1, 1.5] : [1, 2]} camera={{ ...camera, near: 0.05, far: 20 }} gl={{ antialias: !IS_PHONE, alpha: true }} shadows={false}>
           <hemisphereLight args={['#dfe9f0', '#1a1410', 0.55]} />
           <directionalLight position={[2.2, 3, 2.6]} intensity={2.1} color="#fff1e2" />
           <directionalLight position={[-2.5, 1.2, -1.5]} intensity={0.9} color="#7fd3c8" />

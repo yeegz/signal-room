@@ -6,7 +6,7 @@ import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.j
 import type { ClientView } from '@shared/types';
 import { TRAINEE } from '@shared/scenario/payrollFriday';
 import { closePanel, dispatch, plainText, Rich, useView } from './common';
-import { useGame } from '../store';
+import { useGame, IS_PHONE } from '../store';
 import { OUTFITS } from '../world/Characters';
 import { Guard } from './Guard';
 import { CAST, headBox, portrait, portraitNow } from './portraits';
@@ -395,7 +395,7 @@ function Stage({ who, shot, talking, beat, facing, wake }: { who: Who; shot: Sho
   const [lost, setLost] = useState(false);
   if (lost) throw new Error('interview 3D view lost its GPU context');
   return (
-    <Canvas className="iv-canvas" dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 20, position: [0.4, 1.45, 1.4] }}
+    <Canvas className="iv-canvas" dpr={IS_PHONE ? [1, 1.25] : [1, 1.5]} gl={{ alpha: true, antialias: !IS_PHONE, powerPreference: 'high-performance' }} camera={{ fov: FOV, near: 0.05, far: 20, position: [0.4, 1.45, 1.4] }}
       onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true); }, { once: true }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.12; gl.setClearColor(0x000000, 0); }}>
       <hemisphereLight args={['#fff1e0', '#2a2622', 0.85]} />
       {/* soft key from the camera side, a low fill opposite, a faint warm edge from behind */}

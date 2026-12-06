@@ -378,6 +378,12 @@ code.key-id { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size:
 }
 @keyframes sr-loading-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 html.reduced .office-loading p { animation: none; }
+.office-loading > div { display: grid; justify-items: center; gap: 10px; }
+.office-loading .ol-bar { width: min(260px, 60vw); height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.office-loading .ol-bar i { display: block; height: 100%; background: #7cc4a6; transition: width .3s ease-out; }
+.office-loading small { color: #9aa6a3; font-variant-numeric: tabular-nums; }
+.office-loading .ol-slow { pointer-events: auto; max-width: 300px; text-align: center; line-height: 1.5; }
+.office-loading .ol-slow .btn { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .office-loading p { animation: none; } }
 
 /* A record, open in full: the real lines first, the plain-words line under it. */
