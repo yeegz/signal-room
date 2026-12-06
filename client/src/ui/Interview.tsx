@@ -268,7 +268,8 @@ function Figure({ file, colors, pos, rotY, talking, beat, wake, onMeasure, manne
   // Idle doesn't drive Head/Torso/arms, so reactions are set from their rest pose each frame
   const rest = useRef<Record<string, THREE.Euler>>({});
   const reduced = useGame((s) => s.settings.reducedMotion);
-  useFrame((_, dt) => {
+  useFrame((_, rawDt) => {
+    const dt = Math.min(rawDt, 1 / 30);
     const now = performance.now();
     const g = group.current;
     if (g) g.rotation.y = reduced ? rotY : THREE.MathUtils.damp(g.rotation.y, rotY, 5, dt);

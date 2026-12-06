@@ -19,7 +19,7 @@ import { EndpointPanel, ClosetPanel, SparePanel, WallPanel } from './ui/panels/D
 import { Sheet } from './ui/common';
 import { Guard } from './ui/Guard';
 import { MarcusBriefing } from './ui/MarcusBriefing';
-import { Journal } from './ui/Journal';
+import { Journal, JournalPing } from './ui/Journal';
 import { Office } from './world/Office';
 import { Characters } from './world/Characters';
 import { Player, allInteractables } from './world/Player';
@@ -182,6 +182,7 @@ function Overlays() {
     <>
       {caseOpen && !walk && <CaseFile />}
       <Journal />
+      <JournalPing />
       {controlsOpen && <ControlsList />}
       {pauseOpen && <Pause />}
     </>

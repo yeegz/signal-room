@@ -229,7 +229,7 @@ kbd {
 .toast.good { border-color: #2f6b5a; }
 .toast.bad { border-color: #7d3a34; }
 
-.feed { right: 20px; top: 88px; width: 340px; gap: 10px; }
+.feed { right: 20px; top: 138px; width: 340px; gap: 10px; }
 .event {
   --tone: var(--muted);
   position: relative; padding: 14px 14px 12px; border: 1px solid var(--line); border-left: 1px solid var(--line);

@@ -1,6 +1,7 @@
 // The trainee's journal: only what you have recorded so far, split into four tabs so each
 // opens on one kind of thing. Opens any time with J (or the Journal button), even over a pop-up.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Sheet, Rich } from './common';
 import { useGame } from '../store';
 import { interviewNotes, IV_NAMES, IV_JOBS, IV_ACCENT, type Who } from './Interview';
@@ -111,5 +112,31 @@ export function Journal() {
         </div>
       </div>
     </Sheet>
+  );
+}
+
+/** A small prompt each time something new lands in the journal: what it was, and how to open it. */
+export function JournalPing() {
+  const v = useGame((s) => s.view);
+  const open = useGame((s) => s.journalOpen);
+  const count = v ? v.evidence.length + (v.interviewed?.length ?? 0) : 0;
+  const seen = useRef(count);
+  const [show, setShow] = useState<number | null>(null);
+  useEffect(() => {
+    if (count < seen.current) { seen.current = count; return; }
+    if (count === seen.current) return;
+    seen.current = count;
+    if (open) return;
+    const k = Date.now(); setShow(k);
+    const t = setTimeout(() => setShow((x) => (x === k ? null : x)), 6000);
+    return () => clearTimeout(t);
+  }, [count, open]);
+  if (!show || open || !v) return null;
+  const last = v.evidence[v.evidence.length - 1];
+  return createPortal(
+    <button key={show} className="jr-ping" onClick={() => { setShow(null); useGame.getState().set({ journalOpen: true }); }}>
+      <span><b>Saved to your journal</b>{last && <span>{last.title}</span>}</span><kbd>J</kbd>
+    </button>,
+    document.body,
   );
 }

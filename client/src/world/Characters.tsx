@@ -79,9 +79,11 @@ function Person({ file, who, target, seated, name, talking, cues = [] }: { file:
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cueSig]);
-  useFrame(({ camera }, dt) => {
+  useFrame(({ camera }, rawDt) => {
     const g = group.current;
     if (!g) return;
+    // the office pauses under pop-ups; a long first frame afterwards must not whip people round
+    const dt = Math.min(rawDt, 1 / 30);
     // a camera station can sit right behind a seated colleague; never fill the view with their back
     g.visible = Math.hypot(camera.position.x - state.current.pos.x, camera.position.z - state.current.pos.z) > 0.8;
     const st = state.current;
@@ -93,7 +95,7 @@ function Person({ file, who, target, seated, name, talking, cues = [] }: { file:
       const step = Math.min(dist, 1.1 * dt);
       st.pos.add(d.normalize().multiplyScalar(step));
       const yaw = Math.atan2(d.x, d.z);
-      g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, yaw, Math.min(1, dt * 8));
+      g.rotation.y += angTo(g.rotation.y, yaw) * Math.min(1, dt * 8);
       play('Walk');
     } else {
       // standing people turn their whole body to face you while you talk; seated people turn head and torso

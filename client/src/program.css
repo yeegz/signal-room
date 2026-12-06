@@ -409,3 +409,9 @@ html.reduced .wk-disc-face, html.reduced .sr-press, html.reduced .sr-arrow { tra
 
 .story .storycard .mb-line, .story .storycard .mb-line * { color: #1d2630; opacity: 1; -webkit-text-fill-color: #1d2630; }
 .mb-who span span { color: #4f5b66; }
+.jr-ping { position: fixed; right: 20px; bottom: 84px; z-index: 56; display: flex; align-items: center; gap: 12px; max-width: min(360px, 90vw); padding: 10px 12px 10px 16px; border-radius: 12px; border: 1px solid rgba(124,196,166,.45); background: rgba(14,22,27,.96); color: #f1ece2; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 14px 34px -14px rgba(0,0,0,.7); animation: sr-rise .3s var(--ease-out) both; }
+.jr-ping > span { display: grid; gap: 2px; min-width: 0; }
+.jr-ping b { font-size: .95em; color: #7cc4a6; }
+.jr-ping span span { font-size: .88em; color: #c9d3d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jr-ping kbd { flex: none; }
+html.reduced .jr-ping { animation: none; }
