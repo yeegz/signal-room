@@ -415,3 +415,7 @@ html.reduced .wk-disc-face, html.reduced .sr-press, html.reduced .sr-arrow { tra
 .jr-ping span span { font-size: .88em; color: #c9d3d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jr-ping kbd { flex: none; }
 html.reduced .jr-ping { animation: none; }
+/* Marcus's call: a compact card, his line across the full width */
+.storycard.mb-card { width: min(620px, calc(100vw - 32px)); }
+.story .storycard .mb-line { max-width: none; font-size: clamp(1.35em, 2.6vw, 1.6em); line-height: 1.4; }
+.mb-stage { padding: 22px 28px 26px; gap: 16px; }

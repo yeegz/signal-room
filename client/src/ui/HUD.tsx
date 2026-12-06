@@ -447,6 +447,8 @@ export function Caption() {
   const covered = !!document.querySelector('.scrim, .moment-scrim, .story');
   // the ticket is a form to fill in: let the voice play, keep the words off it
   if (document.querySelector('.tk-scrim')) return null;
+  // a story card (Marcus's call) already shows the words being spoken: never say it twice
+  if (document.querySelector('.story')) return null;
   return createPortal(
     <div aria-live="polite" className={`dialogue ${narrator ? 'narr' : ''}${covered ? ' over' : ''}`} onClick={advance} style={{ ['--who' as string]: c.color }}>
       {narrator ? <NarratorMark /> : <Portrait key={c.id} id={c.id} speaking={c.typed < 1} label={`${c.speaker}${c.role ? `, ${c.role}` : ''}`} />}
